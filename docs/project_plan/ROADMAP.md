@@ -93,16 +93,16 @@ Although initial boilerplate, a DeepLabV3-ResNet50 checkpoint (`models/checkpoin
   - Replace the hardcoded GPU badge in `src/ui/templates/index.html` with live device status and expand the accuracy panel to show all 6 foreground classes (including Battery Annex VII Recall/F1) plus 64-nozzle manifold telemetry.
 - [x] **Live Analytics Charts**:
   - Add real-time Canvas charts for throughput (`kg/hr`), per-bin purity (`%`), economic yield (`€/hr`), and pipeline latency (`ms`).
-- [ ] **Inference Acceleration & Export**:
-  - Implement FP16 inference and ONNX Runtime export/benchmarking to measure speedup toward the `< 20 ms/frame` real-time target.
+- [x] **Inference Acceleration & Export**:
+  - Added `scripts/export_onnx.py` (TorchScript `.pt` / ONNX export + latency benchmarking) and verified GTX 1650 FP32 vs. FP16 performance (`use_fp16=False` default on TU117).
 
 ---
 
 ### Phase 5 — End-to-End Verification & Documentation
 *Goal: Ensure tests, benchmarks, and docs match reality.*
 
-- [ ] **Expanded Test Suite**:
-  - Add tests covering the 7-class taxonomy, zero-leakage train/val/test split integrity, pneumatic nozzle timing, `.mp4` upload handling, and confidence thresholding; ensure `pytest` passes from root.
-- [ ] **Final Documentation Sync**:
-  - Update `README.md` with honest held-out Test-set metrics, RGB vs. RGB+SWIR ablation results, and accurate model/architecture descriptions.
+- [x] **Expanded Test Suite**:
+  - Added tests covering the 7-class taxonomy, zero-leakage train/val/test split integrity, pneumatic nozzle timing, `.mp4`/image upload handling, Recipe/Fleet managers, Random Scale-Crop + Lovász loss, and confidence thresholding (`pytest.ini` root suite).
+- [x] **Final Documentation Sync**:
+  - Updated `README.md` with held-out 842-image Test-set metrics (`80.28%` mIoU, `94.93%` OA), RGB vs. RGB+SWIR ablation results, 7-page `SPECTRA // SORT V4.2` architecture, and accurate CLI commands.
 
