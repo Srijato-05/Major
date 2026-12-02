@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#3c4a42",
+            "primary-fixed-dim": "#4edea3",
+            "surface-bright": "#353940",
+            "primary-container": "#10b981",
+            "inverse-surface": "#dfe2eb",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-primary": "#003824",
+            "secondary": "#4cd7f6",
+            "surface-variant": "#31353c",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary-container": "#00422b",
+            "surface-dim": "#10141a",
+            "on-surface-variant": "#bbcabf",
+            "surface-container": "#1c2026",
+            "tertiary-container": "#b090ff",
+            "surface-container-highest": "#31353c",
+            "on-secondary": "#003640",
+            "inverse-primary": "#006c49",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface": "#10141a",
+            "surface-container-low": "#181c22",
+            "primary": "#4edea3",
+            "secondary-fixed": "#acedff",
+            "on-tertiary": "#3c0091",
+            "on-background": "#dfe2eb",
+            "on-secondary-fixed": "#001f26",
+            "on-primary-fixed-variant": "#005236",
+            "error-container": "#93000a",
+            "secondary-container": "#03b5d3",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "inverse-on-surface": "#2d3137",
+            "tertiary-fixed": "#e9ddff",
+            "error": "#ffb4ab",
+            "tertiary": "#d0bcff",
+            "on-primary-fixed": "#002113",
+            "on-surface": "#dfe2eb",
+            "on-secondary-container": "#00424e",
+            "on-tertiary-fixed": "#23005c",
+            "surface-container-high": "#262a31",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-tint": "#4edea3",
+            "on-tertiary-fixed-variant": "#5516be",
+            "background": "#10141a",
+            "outline": "#86948a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-lg": "0.75rem",
+            "gutter-desktop": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.5rem",
+            "space-xl": "1rem",
+            "space-xs": "0.125rem",
+            "margin": "1rem",
+            "space-sm": "0.25rem",
+            "margin-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-xl-mobile": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-lg": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["JetBrains Mono"],
+            "headline-xl": ["Geist"]
+          },
+          fontSize: {
+            "headline-xl-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "13px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["11px", { "lineHeight": "15px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "15px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #10141a;
+        color: #dfe2eb;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0e14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262a31;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #353940;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+<header class="w-full bg-surface-container-low fixed top-0 left-0 right-0 z-50 border-b border-surface-container-highest/40">
+<div class="px-gutter-desktop h-14 flex items-center justify-between gap-space-lg">
+<!-- Brand & Line Identifier -->
+<div class="flex items-center gap-space-lg shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-base">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-md text-label-md tracking-wider text-on-surface">
+<span class="font-bold">SPECTRA</span><span class="text-primary">//</span><span>SORT</span>
+<span class="text-label-sm font-label-sm text-primary bg-surface-container-highest px-1.5 py-0.5 rounded ml-1">V4.2</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container-highest px-1.5 py-0.5 rounded ml-1 border border-secondary/30">[PAGE 5 OF 5]</span></div>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs text-label-sm font-label-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>OPTICAL CELL 04-B</span>
+</div>
+</div>
+<!-- 5 Unified Persistent Tabs with Pill Indicator Strategy -->
+<nav class="hidden md:flex items-center gap-space-xs p-1 bg-surface-container-lowest rounded-full border border-surface-container-highest/30" data-active-classes="bg-surface-container-highest text-on-surface font-medium shadow-sm">
+<a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="live-operations-conveyor-digital-twin" href="#">
+          Live Operations
+        </a>
+<a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="analytics-material-recovery" href="#">
+          Analytics &amp; Recovery
+        </a>
+<a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="ai-model-benchmark-lab" href="#">
+          AI Model Lab
+        </a>
+<a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="media-inspector-optical-analysis" href="#">
+          Media Inspector
+        </a>
+<a class="px-space-lg py-1 rounded-full bg-surface-container-highest text-on-surface font-medium shadow-sm font-body-md text-body-md transition-colors" data-path="system-diagnostics-compliance-matrix" href="#">System &amp; Compliance</a>
+</nav>
+<!-- Persistent Hardware & Compute Badges -->
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm shrink-0">
+<div class="hidden lg:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-surface-container-highest/40 text-on-surface-variant">
+<span class="text-outline">CUDA</span>
+<span class="text-on-surface font-medium">GTX 1650</span>
+<span class="text-outline">•</span>
+<span>62°C</span>
+<span class="text-outline">•</span>
+<span class="text-primary font-medium">84%</span>
+</div>
+<div class="hidden xl:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-surface-container-highest/40 text-on-surface-variant">
+<span class="text-outline">NET</span>
+<span class="text-secondary font-medium">MiT-B2 4-Ch</span>
+</div>
+<div class="flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container border border-surface-container-highest/40 text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-medium">48.2 FPS</span>
+<span class="text-outline">•</span>
+<span class="text-primary font-medium">18.2 ms</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container-highest px-1.5 py-0.5 rounded ml-1 border border-secondary/30">[PAGE 5 OF 5]</span></div>
+<div class="px-2.5 py-1 rounded-full bg-primary-container/20 border border-primary-container/30 text-primary font-label-sm text-label-sm font-semibold tracking-wider">
+          STREAMING
+        </div>
+</div>
+</div>
+</header>
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="pt-14 w-full min-h-[calc(100vh-44px)] px-gutter-desktop py-space-lg flex flex-col gap-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- ================= SUB-HEADER & REAL-TIME CONTROLS ================= -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md p-space-md bg-surface-container-low rounded-lg shadow-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">System Diagnostics &amp; Compliance Matrix</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm uppercase tracking-wider bg-primary/10 text-primary">EU WEEE DIRECTIVE ANNEX VII — ENFORCED COMPLIANCE</span>
+</div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant flex-wrap">
+<span>KERNEL: <span class="text-on-surface">4.19.2-rt (PREEMPT_RT)</span></span>
+<span class="text-outline-variant">•</span>
+<span>WATCHDOG: <span class="text-primary font-medium">ARM ACTIVE (T-12ms)</span></span>
+<span class="text-outline-variant">•</span>
+<span>MANIFOLD: <span class="text-secondary font-medium">8.24 BAR</span></span>
+<span class="text-outline-variant">•</span>
+<span>SUB-20MS DETERMINISM SLA: <span class="text-primary font-medium">99.98%</span></span>
+</div>
+</div>
+<!-- Operational Utility Bar -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="h-8 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm rounded transition-colors flex items-center gap-1.5" onclick="alert('Pneumatic calibration sweep dispatched. 64 nozzles cycled in sequence.')" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+<span>Calibrate Pneumatics</span>
+</button>
+<button class="h-8 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm rounded transition-colors flex items-center gap-1.5" onclick="alert('Exporting Annex VII WEEE Audit Certificate SHA-256 sealed bundle.')" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">download</span>
+<span>Audit Log (CSV)</span>
+</button>
+<button class="h-8 px-space-md bg-primary hover:bg-emerald-600 text-on-primary text-label-sm font-label-sm font-semibold rounded transition-colors flex items-center gap-1.5" onclick="alert('Hardware registers committed to non-volatile EEPROM.')" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Commit Parameters</span>
+</button>
+<button class="h-8 px-space-md bg-error/15 hover:bg-error/25 text-error text-label-sm font-label-sm font-semibold rounded transition-colors flex items-center gap-1.5" onclick="alert('SAFETY INTERLOCK SIMULATION: Air dump valve energized, pneumatic diverter trip verified.')" type="button">
+<span class="material-symbols-outlined text-[16px]">e911_emergency</span>
+<span>Simulate E-Stop</span>
+</button>
+</div>
+</div>
+<!-- ================= TOP ROW: 4 CRITICAL SAFETY & TELEMETRY GAUGES ================= -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Manifold Pressure & Accumulator -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">PNEUMATIC ACCUMULATOR</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-secondary">NOMINAL</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-label-lg text-headline-lg font-bold text-on-surface tracking-tight" id="pressure-val">8.24</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">BAR</span>
+</div>
+<div class="text-right font-label-sm text-label-sm text-on-surface-variant">
+<div>SAFE: <span class="text-on-surface">7.80 — 8.60</span></div>
+<div class="text-secondary">ΔP: +0.02 bar/s</div>
+</div>
+</div>
+<!-- Sparkline Inline SVG -->
+<div class="h-8 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 24">
+<path class="text-secondary" d="M0,14 L12,13 L24,15 L36,11 L48,12 L60,14 L72,10 L84,12 L92,11 L100,12" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+<line class="text-error/60" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.8" x1="0" x2="100" y1="4" y2="4"></line>
+<line class="text-error/60" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.8" x1="0" x2="100" y1="20" y2="20"></line>
+</svg>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<span>PRIMARY VESSEL: 120L</span>
+<span class="text-primary">COMPRESSOR DUPLEX READY</span>
+</div>
+</div>
+<!-- Card 2: Solenoid Valve Health -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">64-SOLENOID ACTUATION</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-primary/10 text-primary">64/64 ARMED</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-label-lg text-headline-lg font-bold text-on-surface tracking-tight">1.82</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">MS MEAN</span>
+</div>
+<div class="text-right font-label-sm text-label-sm text-on-surface-variant">
+<div>CEILING: <span class="text-on-surface">4.00 ms</span></div>
+<div class="text-primary">0 STICKY NOZZLES</div>
+</div>
+</div>
+<!-- Nozzle Health Quick Matrix (16 blocks of 4) -->
+<div class="grid grid-cols-16 gap-0.5 h-8 items-center bg-surface-container-lowest p-1 rounded">
+<!-- 16 columns representing grouped status -->
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 01-04: Nominal 1.7ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 05-08: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 09-12: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 13-16: Nominal 1.9ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 17-20: Nominal 1.7ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 21-24: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 25-28: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 29-32: Nominal 2.0ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 33-36: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 37-40: Nominal 1.7ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 41-44: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 45-48: Nominal 1.9ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 49-52: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 53-56: Nominal 1.8ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 57-60: Nominal 1.9ms"></div>
+<div class="h-4 bg-primary rounded-xs" title="Nozzles 61-64: Nominal 1.8ms"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<span>COIL RESISTANCE: 3.8Ω AVG</span>
+<span class="text-on-surface">CYCLES: 14.8M / 50M</span>
+</div>
+</div>
+<!-- Card 3: Line Scan Camera & Illumination -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">OPTICAL &amp; SWIR SENSORS</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-tertiary/10 text-tertiary">CALIBRATED</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-label-lg text-headline-lg font-bold text-on-surface tracking-tight">68.4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">KHZ SCAN</span>
+</div>
+<div class="text-right font-label-sm text-label-sm text-on-surface-variant">
+<div>LENS CLEAN: <span class="text-primary font-medium">99.8%</span></div>
+<div class="text-tertiary">950NM STROBE: 100%</div>
+</div>
+</div>
+<!-- Meter Visual -->
+<div class="space-y-1">
+<div class="flex justify-between text-label-sm font-label-sm text-outline">
+<span>OPTICAL EMISSION SPECTRUM</span>
+<span>950nm / 1450nm SWIR</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-xs overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 35%"></div>
+<div class="h-full bg-tertiary" style="width: 45%"></div>
+<div class="h-full bg-primary" style="width: 20%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<span>AUTO AIR-KNIFE BLOW: 45S</span>
+<span class="text-on-surface">BELT SPEED: 2.40 M/S</span>
+</div>
+</div>
+<!-- Card 4: Edge GPU Compute Cluster -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">INFERENCE ENGINE</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-primary/10 text-primary">TENSORRT FP16</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-label-lg text-headline-lg font-bold text-on-surface tracking-tight">14.2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">MS INFER</span>
+</div>
+<div class="text-right font-label-sm text-label-sm text-on-surface-variant">
+<div>VRAM: <span class="text-on-surface">2.4 / 4.0 GB</span></div>
+<div class="text-primary font-medium">GTX 1650 (62°C)</div>
+</div>
+</div>
+<!-- Capacity gauge -->
+<div class="space-y-1">
+<div class="flex justify-between text-label-sm font-label-sm text-outline">
+<span>EDGE COMPUTE LOAD</span>
+<span class="text-primary">84% CAPACITY</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-xs overflow-hidden">
+<div class="h-full bg-primary-container rounded-xs" style="width: 84%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<span>MODEL: MiT-B2-SEG-V4</span>
+<span class="text-on-surface">ZERO-DROP BUFFER</span>
+</div>
+</div>
+</div>
+<!-- ================= MIDDLE SECTION: REGULATORY COMPLIANCE MATRIX ================= -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-md">
+<!-- Table Header Info Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Annex VII Statutory Fraction Sorting Taxonomy</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Mandatory selective treatment directives for waste electrical and electronic equipment (Directive 2012/19/EU)</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface">AUDIT RUN: 2025-Q1</span>
+<span class="px-2 py-1 rounded bg-primary/10 text-primary font-medium">RECOVERY PURITY: PASS (ALL FRACTIONS)</span>
+</div>
+</div>
+<!-- Data Grid Container with Table Overflow -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-2.5 px-3">Annex VII Mandatory Fraction</th>
+<th class="py-2.5 px-3">Statutory Directive</th>
+<th class="py-2.5 px-3">Ejection Target &amp; Pneumatic Bin</th>
+<th class="py-2.5 px-3 text-right">Purity SLA / Current</th>
+<th class="py-2.5 px-3 text-center">Compliance Status</th>
+<th class="py-2.5 px-3 text-right">Actuation Policy</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/20 font-body-sm text-body-sm">
+<!-- Fraction 1: PCBs > 10cm² -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div>
+<div class="font-medium text-on-surface">Printed Circuit Boards &gt; 10 cm²</div>
+<div class="font-label-sm text-label-sm text-outline">Gold finger / High-grade Au/Pd substrates</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">
+              Directive 2012/19/EU<br/><span class="text-outline">Annex VII, Par. 1(b)</span>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary/10 text-primary">Bin 1: CRM Precious Smelter</span>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">High-speed dual pulse (14ms)</div>
+</td>
+<td class="py-3 px-3 text-right font-label-sm text-label-sm">
+<div class="text-on-surface font-semibold text-primary">98.42%</div>
+<div class="text-outline">TARGET: ≥95.0%</div>
+</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/15 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                COMPLIANT / VERIFIED
+              </span>
+</td>
+<td class="py-3 px-3 text-right">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto-Eject</span>
+<input checked="" class="rounded bg-surface-container border-outline text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</label>
+</td>
+</tr>
+<!-- Fraction 2: Batteries & Accumulators -->
+<tr class="hover:bg-surface-container/60 transition-colors bg-error/5">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error shrink-0"></span>
+<div>
+<div class="font-medium text-error flex items-center gap-1.5">
+                    Batteries &amp; Energy Storage Cells
+                    <span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+</div>
+<div class="font-label-sm text-label-sm text-error/80">Li-Ion, NiMH, Sealed Pb (Thermal Runaway Hazard)</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">
+              Directive 2006/66/EC<br/><span class="text-outline">Annex VII Par. 1(a)</span>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-error/15 text-error">Bin 3: Nitrogen Quench Bunker</span>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Blast array 3-jet surround ejection</div>
+</td>
+<td class="py-3 px-3 text-right font-label-sm text-label-sm">
+<div class="text-on-surface font-semibold text-error">99.96%</div>
+<div class="text-outline">TARGET: 100.0% ZERO-ESC</div>
+</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-error/20 text-error font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                STRICT HAZMAT INTERLOCK
+              </span>
+</td>
+<td class="py-3 px-3 text-right">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<span class="font-label-sm text-label-sm text-error font-semibold">FORCE ISOLATE</span>
+<input checked="" class="rounded bg-surface-container border-error text-error focus:ring-error w-4 h-4 cursor-not-allowed" disabled="" type="checkbox"/>
+</label>
+</td>
+</tr>
+<!-- Fraction 3: Brominated Flame Retardants (BFR Plastics) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<div>
+<div class="font-medium text-on-surface">Plastics with Brominated Flame Retardants</div>
+<div class="font-label-sm text-label-sm text-outline">Br &gt; 1,000 ppm via Dual-Band SWIR absorption</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">
+              RoHS 2011/65/EU<br/><span class="text-outline">POP Reg (EU) 2019/1021</span>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary/10 text-secondary">Bin 4: Thermal Destruction / R1</span>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Heavy pulse, timed deflection 22ms</div>
+</td>
+<td class="py-3 px-3 text-right font-label-sm text-label-sm">
+<div class="text-on-surface font-semibold text-secondary">96.18%</div>
+<div class="text-outline">TARGET: ≥92.0%</div>
+</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/15 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                COMPLIANT / VERIFIED
+              </span>
+</td>
+<td class="py-3 px-3 text-right">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto-Eject</span>
+<input checked="" class="rounded bg-surface-container border-outline text-secondary focus:ring-secondary w-4 h-4 cursor-pointer" type="checkbox"/>
+</label>
+</td>
+</tr>
+<!-- Fraction 4: Electrolytic Capacitors > 25mm -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0"></span>
+<div>
+<div class="font-medium text-on-surface">Electrolyte Capacitors (&gt; 25mm Ø/H)</div>
+<div class="font-label-sm text-label-sm text-outline">Polychlorinated biphenyls / Liquid electrolytes</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">
+              Directive 2012/19/EU<br/><span class="text-outline">Annex VII Par. 1(g)</span>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-tertiary/10 text-tertiary">Bin 5: Haz-Chemical Segregation</span>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">High-momentum clustered air blast</div>
+</td>
+<td class="py-3 px-3 text-right font-label-sm text-label-sm">
+<div class="text-on-surface font-semibold text-tertiary">97.80%</div>
+<div class="text-outline">TARGET: ≥90.0%</div>
+</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/15 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                COMPLIANT / VERIFIED
+              </span>
+</td>
+<td class="py-3 px-3 text-right">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto-Eject</span>
+<input checked="" class="rounded bg-surface-container border-outline text-tertiary focus:ring-tertiary w-4 h-4 cursor-pointer" type="checkbox"/>
+</label>
+</td>
+</tr>
+<!-- Fraction 5: Liquid Crystal Displays -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim shrink-0"></span>
+<div>
+<div class="font-medium text-on-surface">Liquid Crystal Displays &gt; 100 cm²</div>
+<div class="font-label-sm text-label-sm text-outline">CCFL mercury backlight identification</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-label-sm text-label-sm text-on-surface-variant">
+              Directive 2012/19/EU<br/><span class="text-outline">Annex VII Par. 1(d)</span>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-surface-container-highest text-on-surface">Bin 2: Manual Demanufacturing Rail</span>
+<div class="font-label-sm text-label-sm text-outline mt-0.5">Pneumatic arm diverter gate</div>
+</td>
+<td class="py-3 px-3 text-right font-label-sm text-label-sm">
+<div class="text-on-surface font-semibold text-primary">95.12%</div>
+<div class="text-outline">TARGET: ≥90.0%</div>
+</td>
+<td class="py-3 px-3 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/15 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                COMPLIANT / VERIFIED
+              </span>
+</td>
+<td class="py-3 px-3 text-right">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diverter Gate</span>
+<input checked="" class="rounded bg-surface-container border-outline text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Regulatory Audit Summary Banner -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm p-space-sm bg-surface-container rounded font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span>AUDIT CONTINUITY: 2,410 HOURS ZERO SAFETY BREACH • AUTOMATED SAMPLING LOT: #AX-89104</span>
+</div>
+<div class="flex items-center gap-3">
+<span>NEXT NOTIFIED BODY AUDIT: <span class="text-on-surface">TÜV SÜD (14 DAYS)</span></span>
+<button class="text-primary hover:underline" onclick="alert('Displaying electronic calibration log chain hash: 0x9f1a8c88f... Verified.')">Verify Hash</button>
+</div>
+</div>
+</div>
+<!-- ================= BOTTOM SECTION: HARDWARE ACTUATION & CALIBRATION ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- 64-Nozzle Manifold Grid (Spans 2 Columns on Desktop) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-2">
+<span>64-Nozzle High-Speed Manifold Array</span>
+<span class="text-label-sm font-label-sm px-1.5 py-0.5 rounded bg-primary/10 text-primary">REAL-TIME TELEMETRY</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pneumatic ejection timing matrix @ 2.40 m/s conveyor pitch (6.25mm nozzle centers)</div>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Armed / Ready</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Actuating</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> Restricted</span>
+</div>
+</div>
+<!-- Interactive Nozzle Array Grid (8 rows x 8 cols = 64 nozzles) -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex justify-between items-center text-label-sm font-label-sm text-outline px-1">
+<span>NOZZLE 01 (PORT RAIL)</span>
+<span class="text-on-surface-variant">AIR BLAST CENTERLINE</span>
+<span>NOZZLE 64 (STARBOARD RAIL)</span>
+</div>
+<div class="grid grid-cols-8 sm:grid-cols-16 gap-1.5" id="nozzle-matrix">
+<!-- Will render 64 nozzles dynamically via JS loop, providing fallback first -->
+<!-- Generating visually dense nozzle cells -->
+</div>
+<!-- Dynamic Selected Nozzle Telemetry Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-2 bg-surface-container rounded text-label-sm font-label-sm text-on-surface-variant gap-2 mt-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">tune</span>
+<span class="text-on-surface font-medium" id="selected-nozzle-label">Selected: Nozzle #28 [Center Conveyor]</span>
+</div>
+<div class="flex items-center gap-4 flex-wrap">
+<div>BLAST DURATION: <span class="text-primary font-medium" id="blast-dur">12.0 ms</span></div>
+<div>LEAD COMPENSATION: <span class="text-secondary font-medium" id="lead-comp">T - 4.2 ms</span></div>
+<div>STATUS: <span class="text-primary">100% HEALTHY</span></div>
+</div>
+</div>
+</div>
+<!-- Calibration Slider Controls -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md pt-1">
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>GLOBAL BLAST DURATION</span>
+<span class="text-on-surface font-medium" id="blast-slider-val">12 ms</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded appearance-none cursor-pointer accent-primary" max="25" min="8" oninput="document.getElementById('blast-slider-val').innerText = this.value + ' ms'; document.getElementById('blast-dur').innerText = this.value + '.0 ms';" type="range" value="12"/>
+<div class="flex justify-between text-label-sm font-label-sm text-outline">
+<span>8 ms (Fine IC)</span>
+<span>25 ms (Bulk Heat Sink)</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>BELT SPEED SYNC</span>
+<span class="text-on-surface font-medium">2.40 m/s</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded appearance-none cursor-pointer accent-secondary" max="3.5" min="1.0" oninput="document.getElementById('lead-comp').innerText = 'T - ' + (10 / this.value).toFixed(1) + ' ms';" step="0.05" type="range" value="2.40"/>
+<div class="flex justify-between text-label-sm font-label-sm text-outline">
+<span>1.0 m/s</span>
+<span>3.5 m/s (Line Max)</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>BLAST PRESSURE THRESHOLD</span>
+<span class="text-on-surface font-medium">8.0 BAR</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded appearance-none cursor-pointer accent-primary" max="9.0" min="6.0" step="0.1" type="range" value="8.0"/>
+<div class="flex justify-between text-label-sm font-label-sm text-outline">
+<span>6.0 Bar Trip</span>
+<span>9.0 Bar Relief</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Rail: Failsafe Interlock Configuration -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between gap-space-md">
+<div>
+<div class="flex items-center justify-between pb-2 border-b border-surface-container-highest/30">
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[20px]">security</span>
+<span>Failsafe Interlocks</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-error/15 text-error">SIL-3 RATED</span>
+</div>
+<div class="mt-space-md flex flex-col gap-space-md">
+<!-- Interlock 1 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-medium text-body-sm text-on-surface">Battery Thermal Isolation Trap</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Auto-activates pneumatic quarantine hatch to nitrogen pit upon SWIR thermal spike &gt;45°C.
+            </div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-label-sm">
+<span class="text-outline">RESPONSE: 4.8ms</span>
+<span class="text-primary font-medium">ARMED &amp; SEALED</span>
+</div>
+</div>
+<!-- Interlock 2 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-medium text-body-sm text-on-surface">Conveyor Diverter Flap Emergency</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Spring-loaded mechanical diverter trips open on primary air supply loss (&lt; 6.5 bar).
+            </div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-label-sm">
+<span class="text-outline">FAILSAFE: GRAVITY OPEN</span>
+<span class="text-primary font-medium">READY</span>
+</div>
+</div>
+<!-- Interlock 3 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-medium text-body-sm text-on-surface">Reservoir Rapid Air Dump Valve</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Pneumatic 2-inch pilot exhaust valve for complete pressure depressurization on e-stop.
+            </div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-label-sm">
+<span class="text-outline">EXHAUST TIME: 1.2s</span>
+<button class="text-secondary hover:underline" onclick="alert('Air dump pilot valve test completed. Exhaust cycle responded in 0.94s.')">Self-Test Pilot</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Safety Confirmation Card -->
+<div class="p-space-sm bg-surface-container-lowest rounded border border-surface-container-highest/20 font-label-sm text-label-sm flex flex-col gap-1.5">
+<div class="text-on-surface flex items-center justify-between">
+<span class="font-medium">HARDWARE ENCLOSURE SAFETY:</span>
+<span class="text-primary">LOCKED (RFID)</span>
+</div>
+<div class="text-outline">Light curtains 01-A and 01-B unobstructed. Main enclosure interlock key in safe rotation.</div>
+</div>
+</div>
+</div>
+<!-- Inline Script for Interactive Nozzle Matrix Generation & State Simulation -->
+<script>
+    (function initNozzleMatrix() {
+      const container = document.getElementById('nozzle-matrix');
+      if (!container) return;
+
+      const totalNozzles = 64;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 1; i <= totalNozzles; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'h-7 rounded flex flex-col items-center justify-center font-label-sm text-[10px] transition-all bg-surface-container hover:bg-surface-container-high focus:outline-none';
+        
+        // Random slight variance for live telemetry visual feel
+        let isActuating = (i === 14 || i === 28 || i === 42 || i === 58);
+        let isSelected = (i === 28);
+
+        if (isSelected) {
+          btn.classList.add('bg-secondary', 'text-on-secondary', 'font-bold');
+        } else if (isActuating) {
+          btn.classList.add('bg-primary/20', 'text-primary', 'border', 'border-primary/40');
+        } else {
+          btn.classList.add('text-on-surface-variant');
+        }
+
+        btn.innerHTML = `<span>${i < 10 ? '0' + i : i}</span>`;
+        btn.title = `Nozzle #${i} | 1.82ms latency | Armed`;
+
+        btn.addEventListener('click', () => {
+          // Clear prev
+          document.querySelectorAll('#nozzle-matrix button').forEach(b => {
+            b.classList.remove('bg-secondary', 'text-on-secondary', 'font-bold');
+          });
+          btn.classList.add('bg-secondary', 'text-on-secondary', 'font-bold');
+          
+          document.getElementById('selected-nozzle-label').innerText = `Selected: Nozzle #${i < 10 ? '0' + i : i} [Track ${Math.ceil(i/8)} of 8]`;
+        });
+
+        fragment.appendChild(btn);
+      }
+
+      container.appendChild(fragment);
+
+      // Micro-telemetry jitter for realism
+      setInterval(() => {
+        const pressureElem = document.getElementById('pressure-val');
+        if (pressureElem) {
+          const base = 8.24;
+          const jitter = (Math.random() * 0.04 - 0.02).toFixed(2);
+          pressureElem.innerText = (base + parseFloat(jitter)).toFixed(2);
+        }
+      }, 3000);
+    })();
+  </script>
+</div></main>
+<!-- ================= COMPACT CALM INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface-container-low px-gutter-desktop py-space-md border-t border-surface-container-highest/40">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>SPECTRA-SORT INDUSTRIAL OS • KERNEL 4.19-RT</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="text-primary">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>•</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+</body></html>

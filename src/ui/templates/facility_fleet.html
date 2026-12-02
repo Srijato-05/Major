@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary-fixed": "#001f26",
+            "tertiary": "#d0bcff",
+            "on-surface": "#e1e2eb",
+            "on-secondary": "#003640",
+            "surface-variant": "#32353b",
+            "error-container": "#93000a",
+            "surface-container-highest": "#32353b",
+            "surface-container-lowest": "#0b0e14",
+            "on-primary-fixed-variant": "#005236",
+            "primary": "#4edea3",
+            "tertiary-container": "#b090ff",
+            "on-tertiary-fixed-variant": "#5516be",
+            "tertiary-fixed": "#e9ddff",
+            "on-primary": "#003824",
+            "surface-bright": "#363940",
+            "inverse-on-surface": "#2d3037",
+            "primary-container": "#10b981",
+            "on-primary-fixed": "#002113",
+            "on-secondary-container": "#00424e",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#bbcabf",
+            "surface-container": "#1d2026",
+            "primary-fixed": "#6ffbbe",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-error": "#690005",
+            "outline": "#86948a",
+            "inverse-primary": "#006c49",
+            "surface-dim": "#101319",
+            "outline-variant": "#3c4a42",
+            "surface": "#101319",
+            "inverse-surface": "#e1e2eb",
+            "secondary-fixed": "#acedff",
+            "secondary-fixed-dim": "#4cd7f6",
+            "secondary-container": "#03b5d3",
+            "on-secondary-fixed-variant": "#004e5c",
+            "background": "#101319",
+            "on-tertiary-container": "#4600a7",
+            "primary-fixed-dim": "#4edea3",
+            "on-tertiary-fixed": "#23005c",
+            "on-primary-container": "#00422b",
+            "surface-tint": "#4edea3",
+            "on-error-container": "#ffdad6",
+            "secondary": "#4cd7f6",
+            "on-background": "#e1e2eb",
+            "surface-container-high": "#272a31",
+            "surface-container-low": "#191c22",
+            "on-tertiary": "#3c0091"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter-desktop": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "0.75rem",
+            "margin-desktop": "1.5rem",
+            "space-lg": "1rem"
+          },
+          fontFamily: {
+            "telemetry-metric": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Geist"],
+            "body-sm": ["Geist"],
+            "label-mono-md": ["JetBrains Mono"],
+            "body-lg": ["Geist"],
+            "headline-xl": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-lg": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-mono-lg": ["JetBrains Mono"],
+            "label-mono-sm": ["JetBrains Mono"]
+          },
+          fontSize: {
+            "telemetry-metric": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-mono-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "500" }],
+            "label-mono-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-mono-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #101319;
+        color: #e1e2eb;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0e14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #272a31;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #363940;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased" data-page="fleet">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+{% include "_navbar.html" %}
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="pt-4 w-full min-h-[calc(100vh-44px)] px-gutter-desktop py-space-md flex flex-col gap-space-md"><div class="flex flex-col w-full gap-space-md">
+<!-- ================= SUB-HEADER & GLOBAL PLANT STATUS STRIP ================= -->
+<section class="w-full bg-surface-container-low p-space-md rounded-lg flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-semibold">SITE ID: BE-ANR-04</span>
+<span class="text-outline-variant">•</span>
+<span class="tracking-wide">BUILDING 04 // CONTINUOUS WEEE PYROMET PRE-TREATMENT</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Facility Fleet Overview</h1>
+<span class="font-body-md text-body-md text-on-surface-variant hidden md:inline">— Multi-Line Plant Topology &amp; Fleet Telemetry (Antwerp Plant North)</span>
+</div>
+</div>
+<!-- Live Telemetry Capsule Strip -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-on-surface-variant">STATUS:</span>
+<span class="text-primary font-bold">5 OF 5 LINES ACTIVE</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">THROUGHPUT:</span>
+<span id="fleet-plant-tp" class="font-bold text-secondary">18.42 t/h</span>
+<span class="text-outline-variant">/ 20.00</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">SHIFT:</span>
+<span class="text-on-surface">MORNING 02 (06:00-14:00)</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-primary-container/20 text-primary font-label-mono-sm text-label-mono-sm font-semibold">
+<span>OVERALL OEE: 91.8%</span>
+</div>
+</div>
+</section>
+<!-- ================= MACRO FACILITY KPI CARDS ================= -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1: Shift Ingestion -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider">Total Shift Ingestion</span>
+<span class="material-symbols-outlined text-base text-outline">scale</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-telemetry-metric text-telemetry-metric text-on-surface">118.6</span>
+<span class="font-label-mono-md text-label-mono-md text-on-surface-variant">tonnes</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>Target: 140.0 t (84.7%)</span>
+<span class="text-primary">+3.2 t/h pace</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary" style="width: 84.7%;"></div>
+</div>
+</div>
+<!-- Metric 2: CRM Recovery -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider">Cumulative CRM Recovery</span>
+<span class="material-symbols-outlined text-base text-secondary">diamond</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-telemetry-metric text-telemetry-metric text-secondary">4,820</span>
+<span class="font-label-mono-md text-label-mono-md text-on-surface-variant">kg pure</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span class="truncate">Au: 14.2kg | Ag: 182kg | Pd: 4.8kg</span>
+<span class="text-secondary font-bold">Cu 98%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary" style="width: 92.3%;"></div>
+</div>
+</div>
+<!-- Metric 3: Pneumatics Fleet Health -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider">Fleet Pneumatics Health</span>
+<span class="material-symbols-outlined text-base text-primary">air</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-telemetry-metric text-telemetry-metric text-primary">99.4%</span>
+<span class="font-label-mono-md text-label-mono-md text-on-surface-variant">ready</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>318 / 320 Solenoids Armed</span>
+<span class="text-tertiary">2 standby</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary" style="width: 99.4%;"></div>
+</div>
+</div>
+<!-- Metric 4: Annex VII Quench Breaches -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-sm">
+<span class="font-label-mono-sm text-label-mono-sm uppercase tracking-wider">Annex VII Interception</span>
+<span class="material-symbols-outlined text-base text-primary">verified_user</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-telemetry-metric text-telemetry-metric text-primary">100.0%</span>
+<span class="font-label-mono-md text-label-mono-md text-on-surface-variant">0 escape</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>3,412 Battery Cells Quenched</span>
+<span class="text-primary font-bold">STRICT MODE</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary" style="width: 100%;"></div>
+</div>
+</div>
+</section>
+<!-- ================= GLOBAL PLANT CONTROLS BAR ================= -->
+<section class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-label-mono-sm text-label-mono-sm text-on-surface-variant px-space-sm py-1 bg-surface-container-lowest rounded">
+<span class="material-symbols-outlined text-base text-primary">router</span>
+<span class="text-on-surface font-medium">SUPERVISORY SCADA BRIDGE:</span>
+<span class="text-primary">ONLINE (5ms)</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">|</span>
+<div class="hidden sm:flex items-center gap-space-xs font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<span>AUTO-BALANCING ALGORITHM:</span>
+<span class="text-secondary font-bold">PID-ACTIVE (DIVERTER GATES OPTIMIZED)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded bg-surface-container text-on-surface font-body-md text-body-md hover:bg-surface-container-high transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Export Shift Manifest</span>
+</button>
+<button class="px-space-md py-1.5 rounded bg-surface-container text-on-surface font-body-md text-body-md hover:bg-surface-container-high transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-secondary">tune</span>
+<span>Line Load Balancing</span>
+</button>
+<button class="px-space-md py-1.5 rounded bg-error-container text-on-error font-body-md text-body-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base">emergency_home</span>
+<span>Emergency Plant Halt</span>
+</button>
+</div>
+</section>
+<!-- ================= CENTRAL VISUAL: MULTI-LINE DIGITAL TWIN TOPOLOGY ================= -->
+<section class="w-full bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-xl">account_tree</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Interactive Multi-Line Flow Topology Map</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time material cascade schematic • Feed velocity and volumetric distribution across lines</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm text-label-mono-sm font-label-mono-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">Nominal Flow</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">Current Cockpit</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant">Recirculation</span>
+</div>
+</div>
+</div>
+<!-- Flow Diagram Canvas / Stage Nodes -->
+<div class="w-full bg-surface-container-lowest p-space-md rounded-lg overflow-x-auto">
+<div class="min-w-[1050px] flex items-stretch justify-between relative py-4">
+<!-- Stage 1: Line 01 Rotary Shear -->
+<div class="w-44 bg-surface-container p-space-sm rounded flex flex-col justify-between relative z-10 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STAGE 01</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pre-Shredder</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Line 01 • Heavy Shear</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Throughput:</span>
+<span class="text-primary font-bold">22.5 t/h</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Motor Load:</span>
+<span class="text-on-surface">74%</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">State:</span>
+<span class="text-primary font-bold">RUNNING</span>
+</div>
+</div>
+</div>
+<!-- Connection Pipeline 1 -> 2 -->
+<div class="flex-1 flex flex-col items-center justify-center px-1">
+<div class="font-label-mono-sm text-label-mono-sm text-primary mb-1 font-bold animate-pulse">22.5 t/h →</div>
+<div class="w-full h-1 bg-surface-container-highest relative overflow-hidden rounded">
+<div class="absolute inset-0 bg-primary/40 animate-[marquee_2s_linear_infinite]" style="width: 50%;"></div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-1">Conveyor CV-01</span>
+</div>
+<!-- Stage 2: Line 02 Vibro Screen -->
+<div class="w-44 bg-surface-container p-space-sm rounded flex flex-col justify-between relative z-10 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STAGE 02</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Vibro Screen</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Line 02 • 20-50mm Sizing</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Rate:</span>
+<span class="text-primary font-bold">19.8 t/h</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Frequency:</span>
+<span class="text-on-surface">42.1 Hz</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">State:</span>
+<span class="text-primary font-bold">RUNNING</span>
+</div>
+</div>
+</div>
+<!-- Connection Pipeline 2 -> 3 -->
+<div class="flex-1 flex flex-col items-center justify-center px-1">
+<div class="font-label-mono-sm text-label-mono-sm text-primary mb-1 font-bold animate-pulse">19.8 t/h →</div>
+<div class="w-full h-1 bg-surface-container-highest relative overflow-hidden rounded">
+<div class="absolute inset-0 bg-primary/40" style="width: 50%;"></div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-1">Split Chute SC-02</span>
+</div>
+<!-- Stage 3: Line 03 Eddy Current / Magnet -->
+<div class="w-44 bg-surface-container p-space-sm rounded flex flex-col justify-between relative z-10 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STAGE 03</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Eddy Magnetic</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Line 03 • Ferrous Sep</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Fe Extract:</span>
+<span class="text-primary font-bold">99.1%</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Belt Temp:</span>
+<span class="text-on-surface">49°C</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">State:</span>
+<span class="text-primary font-bold">RUNNING</span>
+</div>
+</div>
+</div>
+<!-- Connection Pipeline 3 -> 4 -->
+<div class="flex-1 flex flex-col items-center justify-center px-1">
+<div class="font-label-mono-sm text-label-mono-sm text-secondary mb-1 font-bold animate-pulse">4.82 t/h →</div>
+<div class="w-full h-1 bg-surface-container-highest relative overflow-hidden rounded">
+<div class="absolute inset-0 bg-secondary/60" style="width: 50%;"></div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-1">Optical Feeder V-04</span>
+</div>
+<!-- Stage 4: Cell 04-B (CURRENT ACTIVE CELL - HIGHLIGHTED) -->
+<div class="w-48 bg-surface-container-high p-space-sm rounded-lg flex flex-col justify-between relative z-10 shadow-lg transform -translate-y-1">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-secondary font-bold">STAGE 04 • COCKPIT</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-1">
+<span>Cell 04-B Optical</span>
+<span class="material-symbols-outlined text-xs text-secondary">visibility</span>
+</div>
+<div class="font-label-mono-sm text-label-mono-sm text-secondary">SWIR Fine Sorter (64-Jet)</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-lowest p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Throughput:</span>
+<span id="fleet-cell04b-tp" class="text-secondary font-bold">4.82 t/h</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Purity CRM:</span>
+<span id="fleet-cell04b-purity" class="text-primary font-bold">98.42%</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Valves Armed:</span>
+<span class="text-on-surface">64 / 64</span>
+</div>
+</div>
+<a class="mt-2 text-center py-1 bg-secondary text-on-secondary-fixed font-label-mono-sm text-label-mono-sm font-bold rounded hover:opacity-90 transition-opacity" href="/">
+            Open Cockpit →
+          </a>
+</div>
+<!-- Connection Pipeline 4 -> 5 & 6 -->
+<div class="flex-1 flex flex-col items-center justify-center px-1">
+<div class="font-label-mono-sm text-label-mono-sm text-tertiary mb-1 font-bold">3.10 t/h (Tails)</div>
+<div class="w-full h-1 bg-surface-container-highest relative overflow-hidden rounded">
+<div class="absolute inset-0 bg-tertiary/50" style="width: 50%;"></div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-1">Recirc Chute</span>
+</div>
+<!-- Stage 5: Cell 04-A Recirculation Tail Sorter -->
+<div class="w-44 bg-surface-container p-space-sm rounded flex flex-col justify-between relative z-10 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STAGE 05</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Cell 04-A Tails</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Coarse Optical Sorter</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Throughput:</span>
+<span class="text-primary font-bold">3.10 t/h</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Pass %:</span>
+<span class="text-on-surface">88.4%</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">State:</span>
+<span class="text-primary font-bold">RUNNING</span>
+</div>
+</div>
+</div>
+<!-- Connection Pipeline 5 -> 6 -->
+<div class="flex-1 flex flex-col items-center justify-center px-1">
+<div class="font-label-mono-sm text-label-mono-sm text-primary mb-1 font-bold">Discharge</div>
+<div class="w-full h-1 bg-surface-container-highest relative overflow-hidden rounded">
+<div class="absolute inset-0 bg-primary/40" style="width: 50%;"></div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant mt-1">Pneumatic Lift</span>
+</div>
+<!-- Stage 6: Hydrometallurgical Discharge Hopper -->
+<div class="w-44 bg-surface-container p-space-sm rounded flex flex-col justify-between relative z-10 group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">STAGE 06</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Discharge Hopper</div>
+<div class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Smelter Pre-Batch Bin</div>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low p-2 rounded flex flex-col gap-1">
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Capacity:</span>
+<span class="text-secondary font-bold">68% Full</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">Weight:</span>
+<span class="text-on-surface">34.2 tonnes</span>
+</div>
+<div class="flex justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant">State:</span>
+<span class="text-primary font-bold">RECEIVING</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= LOWER SECTION: 2-COLUMN SPLIT ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Lower Left: Fleet Sorter Line Status & Telemetry Comparison Table (7 Columns) -->
+<div class="lg:col-span-7 bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-xl">view_kanban</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Line Status &amp; Telemetry Matrix</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comparative operating metrics across all 5 processing assets</p>
+</div>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded">5 UNITS ONLINE</span>
+</div>
+<!-- High-Density Industrial Comparison Table -->
+<div class="overflow-x-auto rounded bg-surface-container-lowest">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-label-mono-sm text-label-mono-sm uppercase tracking-wider">
+<th class="p-space-sm">Asset / Machine</th>
+<th class="p-space-sm text-right">Uptime</th>
+<th class="p-space-sm text-right">Power</th>
+<th class="p-space-sm text-right">Bearing °C</th>
+<th class="p-space-sm">Diagnostics / Alert</th>
+<th class="p-space-sm text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1: Line 01 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="p-space-sm font-label-mono-md text-label-mono-md font-medium text-on-surface">
+<div>Line 01 (Pre-Shredder)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">1200HP Rotary Shear</div>
+</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-primary">98.2%</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">340 kW</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">58°C</td>
+<td class="p-space-sm font-label-mono-sm text-label-mono-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-medium">Nominal</span>
+</td>
+<td class="p-space-sm text-right">
+<div class="flex items-center justify-end gap-1 font-label-mono-sm text-label-mono-sm">
+<a href="/recipes" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors inline-block">Recipe</a>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">Telemetry</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Line 02 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="p-space-sm font-label-mono-md text-label-mono-md font-medium text-on-surface">
+<div>Line 02 (Vibro Sieve)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">50mm Oscillating Bed</div>
+</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-primary">94.5%</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">45 kW</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">42°C</td>
+<td class="p-space-sm font-label-mono-sm text-label-mono-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-tertiary font-medium">Mesh wear (40h rem)</span>
+</td>
+<td class="p-space-sm text-right">
+<div class="flex items-center justify-end gap-1 font-label-mono-sm text-label-mono-sm">
+<a href="/recipes" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors inline-block">Recipe</a>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">Telemetry</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Line 03 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="p-space-sm font-label-mono-md text-label-mono-md font-medium text-on-surface">
+<div>Line 03 (Eddy Current)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Rare-Earth Neodymium Rotor</div>
+</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-primary">99.8%</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">82 kW</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">49°C</td>
+<td class="p-space-sm font-label-mono-sm text-label-mono-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-medium">Nominal</span>
+</td>
+<td class="p-space-sm text-right">
+<div class="flex items-center justify-end gap-1 font-label-mono-sm text-label-mono-sm">
+<a href="/recipes" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors inline-block">Recipe</a>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">Telemetry</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Cell 04-A -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="p-space-sm font-label-mono-md text-label-mono-md font-medium text-on-surface">
+<div>Cell 04-A (Optical Coarse)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Recirculation Pass Sorter</div>
+</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-primary">97.4%</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">24 kW</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">38°C</td>
+<td class="p-space-sm font-label-mono-sm text-label-mono-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Lens wipe in 35m</span>
+</td>
+<td class="p-space-sm text-right">
+<div class="flex items-center justify-end gap-1 font-label-mono-sm text-label-mono-sm">
+<a href="/recipes" class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors inline-block">Recipe</a>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">Telemetry</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Cell 04-B (CURRENT COCKPIT) -->
+<tr class="bg-surface-container-high/40 hover:bg-surface-container-high transition-colors">
+<td class="p-space-sm font-label-mono-md text-label-mono-md font-medium text-secondary">
+<div class="flex items-center gap-1.5">
+<span>Cell 04-B (Optical SWIR)</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container font-label-mono-sm text-label-mono-sm">ACTIVE</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fine CRM Extraction &amp; Hazard Gate</div>
+</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-secondary font-bold">99.9%</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">28 kW</td>
+<td class="p-space-sm font-label-mono-md text-label-mono-md text-right text-on-surface">36°C</td>
+<td class="p-space-sm font-label-mono-sm text-label-mono-sm">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-bold">64 Solenoids Armed</span>
+</td>
+<td class="p-space-sm text-right">
+<div class="flex items-center justify-end gap-1 font-label-mono-sm text-label-mono-sm">
+<a href="/" class="px-2 py-1 rounded bg-secondary text-on-secondary-fixed font-bold hover:opacity-90 transition-opacity inline-block">Cockpit</a>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors">Telemetry</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Quick Maintenance Forecast Strip -->
+<div class="p-space-sm rounded bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-base">build_circle</span>
+<span>Next Scheduled Maintenance Downtime: <strong class="text-on-surface">Sunday 02:00 CET (Line 02 Screen Overhaul)</strong></span>
+</div>
+<span class="text-primary font-medium">All Predictive MTBF Indices Nominal</span>
+</div>
+</div>
+<!-- Lower Right: Cross-Plant Incident Ticker & Multi-Facility Benchmark (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Event Ticker -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-xl">history</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cross-Plant Incident Ticker</h3>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+            LIVE LOG
+          </span>
+</div>
+<div id="fleet-incident-list" class="flex flex-col gap-2 bg-surface-container-lowest p-space-sm rounded max-h-56 overflow-y-auto">
+<!-- Item 1 -->
+<div class="p-2 rounded bg-surface-container flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-bold">[Cell 04-B] Annex VII Battery Isolation</span>
+<span class="text-on-surface-variant">11:42:04</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Jet #18, #19 fired — Quench Bunker 3 confirmed containment. Fire suppression primed.</p>
+</div>
+<!-- Item 2 -->
+<div class="p-2 rounded bg-surface-container flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-secondary font-bold">[Line 01] Torque Spike Dampened</span>
+<span class="text-on-surface-variant">11:28:19</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Heavy casing fragment digested. Pre-shredder autovary speed compensation restored nominal rpm.</p>
+</div>
+<!-- Item 3 -->
+<div class="p-2 rounded bg-surface-container flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-on-surface-variant font-bold">[Line 02] Screen Harmonics OK</span>
+<span class="text-on-surface-variant">10:55:02</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Vibration delta sensor registered within acceptable amplitude range (42.1 Hz).</p>
+</div>
+<!-- Item 4 -->
+<div class="p-2 rounded bg-surface-container flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-mono-sm text-label-mono-sm">
+<span class="text-tertiary font-bold">[Shift Handover] Operator Confirmed</span>
+<span class="text-on-surface-variant">10:14:40</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Shift Supervisor J. Mertens calibrated NIR spectrometers on Cells 04-A and 04-B.</p>
+</div>
+</div>
+</div>
+<!-- Multi-Facility European Fleet Benchmark -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-xl">hub</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">European Fleet Benchmark</h3>
+</div>
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">Q2 TELEMETRY</span>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<!-- Antwerp (Current Site) -->
+<div class="p-space-sm rounded bg-surface-container-high/60 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Antwerp Plant (This Site)</span>
+<span class="px-1.5 py-0.2 rounded bg-primary/20 text-primary font-label-mono-sm text-label-mono-sm font-bold">TOP OEE</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Continuous Pyrometallurgical Pre-Sorting</span>
+</div>
+<div class="text-right font-label-mono-md text-label-mono-md">
+<div class="text-primary font-bold">98.4% Recovery</div>
+<div class="text-on-surface-variant">91.8% OEE</div>
+</div>
+</div>
+<!-- Rotterdam Plant -->
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Rotterdam Plant South</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Automotive E-Waste Line</span>
+</div>
+<div class="text-right font-label-mono-md text-label-mono-md">
+<div class="text-secondary font-semibold">97.2% Recovery</div>
+<div class="text-on-surface-variant">90.1% OEE</div>
+</div>
+</div>
+<!-- Duisburg Plant -->
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Duisburg Metallurgical Facility</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Industrial Circuit Board Recovery</span>
+</div>
+<div class="text-right font-label-mono-md text-label-mono-md">
+<div class="text-on-surface font-semibold">96.8% Recovery</div>
+<div class="text-on-surface-variant">88.4% OEE</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= SUB-PANEL FOOTER AUDIT LINE ================= -->
+<section class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg flex flex-col sm:flex-row items-center justify-between gap-space-xs font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span class="text-primary font-bold">ENTERPRISE FLEETNET V4.2</span>
+<span>•</span>
+<span>CENTRAL SUPERVISOR CONSOLE (READ/WRITE DISPATCH)</span>
+<span>•</span>
+<span class="text-secondary font-medium">SUB-100MS HIGH-AVAILABILITY WAN CLUSTER</span>
+</div>
+<div class="flex items-center gap-space-sm text-outline">
+<span>NODE SYNC: 100% (3 SITES REACHABLE)</span>
+</div>
+</section>
+</div></main>
+<!-- ================= COMPACT CALM INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface-container-low px-gutter-desktop py-space-sm">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-xs font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>SPECTRA-SORT INDUSTRIAL OS • KERNEL 4.19-RT</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="text-primary">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>•</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+<script src="/static/js/spectra_app.js"></script>
+</body></html>

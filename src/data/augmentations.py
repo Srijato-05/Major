@@ -20,7 +20,9 @@ class IndustrialMultimodalAugmentation:
         dust_prob: Optional[float] = None,
         cutout_prob: Optional[float] = None,
         hflip_prob: float = 0.5,
-        vflip_prob: float = 0.5
+        vflip_prob: float = 0.5,
+        scale_crop_prob: float = 0.5,
+        scale_range: tuple = (0.75, 1.25),
     ):
         from src.utils.config_loader import CONFIG
         aug_cfg = CONFIG.get("training", {}).get("augmentations", {})
@@ -33,6 +35,37 @@ class IndustrialMultimodalAugmentation:
         self.cutout_prob = cutout_prob if cutout_prob is not None else aug_cfg.get("cutout_prob", 0.3)
         self.hflip_prob = hflip_prob
         self.vflip_prob = vflip_prob
+        self.scale_crop_prob = scale_crop_prob
+        self.scale_range = scale_range
+
+    def apply_random_scale_crop(self, image_4ch: np.ndarray, mask: Optional[np.ndarray] = None):
+        """
+        Scales image and mask uniformly by a random factor in `self.scale_range` (default 0.75x-1.25x)
+        and crops or zero-pads back to the original (H, W) dimensions.
+        """
+        h, w = image_4ch.shape[:2]
+        scale = random.uniform(self.scale_range[0], self.scale_range[1])
+        new_h = max(8, int(round(h * scale)))
+        new_w = max(8, int(round(w * scale)))
+
+        scaled_img = cv2.resize(image_4ch, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+        scaled_mask = cv2.resize(mask, (new_w, new_h), interpolation=cv2.INTER_NEAREST) if mask is not None else None
+
+        if scale >= 1.0:
+            y0 = random.randint(0, new_h - h)
+            x0 = random.randint(0, new_w - w)
+            out_img = scaled_img[y0:y0 + h, x0:x0 + w].copy()
+            out_mask = scaled_mask[y0:y0 + h, x0:x0 + w].copy() if scaled_mask is not None else None
+        else:
+            out_img = np.zeros_like(image_4ch)
+            out_mask = np.zeros_like(mask) if mask is not None else None
+            y0 = random.randint(0, h - new_h)
+            x0 = random.randint(0, w - new_w)
+            out_img[y0:y0 + new_h, x0:x0 + new_w] = scaled_img
+            if out_mask is not None and scaled_mask is not None:
+                out_mask[y0:y0 + new_h, x0:x0 + new_w] = scaled_mask
+
+        return out_img, out_mask
 
     def apply_motion_blur(self, image_4ch: np.ndarray) -> np.ndarray:
         """
@@ -122,6 +155,8 @@ class IndustrialMultimodalAugmentation:
             if out_mask is not None:
                 out_mask = cv2.flip(out_mask, 0)
 
+        if random.random() < self.scale_crop_prob:
+            out, out_mask = self.apply_random_scale_crop(out, out_mask)
         if random.random() < self.blur_prob:
             out = self.apply_motion_blur(out)
         if random.random() < self.glare_prob:

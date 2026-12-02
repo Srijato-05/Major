@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#3c4a42",
+            "primary-fixed-dim": "#4edea3",
+            "surface-bright": "#353940",
+            "primary-container": "#10b981",
+            "inverse-surface": "#dfe2eb",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-primary": "#003824",
+            "secondary": "#4cd7f6",
+            "surface-variant": "#31353c",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary-container": "#00422b",
+            "surface-dim": "#10141a",
+            "on-surface-variant": "#bbcabf",
+            "surface-container": "#1c2026",
+            "tertiary-container": "#b090ff",
+            "surface-container-highest": "#31353c",
+            "on-secondary": "#003640",
+            "inverse-primary": "#006c49",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface": "#10141a",
+            "surface-container-low": "#181c22",
+            "primary": "#4edea3",
+            "secondary-fixed": "#acedff",
+            "on-tertiary": "#3c0091",
+            "on-background": "#dfe2eb",
+            "on-secondary-fixed": "#001f26",
+            "on-primary-fixed-variant": "#005236",
+            "error-container": "#93000a",
+            "secondary-container": "#03b5d3",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "inverse-on-surface": "#2d3137",
+            "tertiary-fixed": "#e9ddff",
+            "error": "#ffb4ab",
+            "tertiary": "#d0bcff",
+            "on-primary-fixed": "#002113",
+            "on-surface": "#dfe2eb",
+            "on-secondary-container": "#00424e",
+            "on-tertiary-fixed": "#23005c",
+            "surface-container-high": "#262a31",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-tint": "#4edea3",
+            "on-tertiary-fixed-variant": "#5516be",
+            "background": "#10141a",
+            "outline": "#86948a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-lg": "0.75rem",
+            "gutter-desktop": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.5rem",
+            "space-xl": "1rem",
+            "space-xs": "0.125rem",
+            "margin": "1rem",
+            "space-sm": "0.25rem",
+            "margin-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-xl-mobile": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-lg": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["JetBrains Mono"],
+            "headline-xl": ["Geist"]
+          },
+          fontSize: {
+            "headline-xl-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "13px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["11px", { "lineHeight": "15px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "15px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #10141a;
+        color: #dfe2eb;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0e14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262a31;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #353940;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased" data-page="inspector">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+{% include "_navbar.html" %}
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="pt-4 w-full min-h-[calc(100vh-44px)] px-gutter-desktop py-space-lg flex flex-col gap-space-lg"><div class="flex flex-col w-full">
+<!-- Operational Sub-Header Bar -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-lg mb-space-lg flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">biotech</span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Media Inspector &amp; Optical Analysis</h1>
+<span id="upload-status" class="bg-primary/10 text-primary font-label-sm text-label-sm px-2 py-0.5 rounded uppercase">Drop or Upload Image/MP4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Non-destructive 4-band spectral interrogation &amp; trajectory firing simulation</p>
+</div>
+</div>
+<!-- Quick Telemetry Telemetry Pill Strip -->
+<div class="hidden lg:flex items-center gap-space-md font-label-sm text-label-sm bg-surface-container-lowest px-3 py-1.5 rounded">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">CHANNELS:</span>
+<span class="text-on-surface">RGB + NIR 950nm</span>
+</div>
+<span class="text-surface-container-highest">/</span>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface-variant">INGEST:</span>
+<span class="text-primary font-medium">1.42 GB/s</span>
+</div>
+<span class="text-surface-container-highest">/</span>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface-variant">BUFFER:</span>
+<span class="text-on-surface">99.4% OK</span>
+</div>
+<span class="text-surface-container-highest">/</span>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface-variant">HOMOGRAPHY:</span>
+<span class="text-secondary">0.042 px RMS</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-space-md shrink-0">
+<input type="file" id="file-input" class="hidden" accept="image/*,video/*">
+<button id="btn-upload-sample" class="px-3 py-1.5 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-md text-label-md flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-sm">cloud_upload</span>
+<span>Upload Image / MP4</span>
+</button>
+<button id="btn-download-annotated" class="px-3 py-1.5 rounded bg-surface-container text-on-surface hover:bg-surface-bright font-label-md text-label-md flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-sm">file_download</span>
+<span>Export Annotated</span>
+</button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-medium flex items-center gap-space-xs transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+<span>Run Diagnostic Model</span>
+</button>
+</div>
+</div>
+<!-- Main Workstation Layout: 8-Col Spatial Grid -->
+<div class="w-full grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT & CENTER: Primary Multi-Channel Inspection Workspace (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Spectral Viewport Shell -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-md">
+<!-- Viewport Toolbar & Modalities -->
+<div class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest p-space-xs rounded">
+<div class="flex items-center gap-1 font-label-md text-label-md">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-medium flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs">tune</span>
+<span>Spectral Split (RGB // NIR 950)</span>
+</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+              Heatmap (MiT-B2)
+            </button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+              Pneumatic Jets
+            </button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+              Thermal/SWIR Radiometry
+            </button>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">colorize</span>
+<span class="text-on-surface">PROBE: [X: 642.4 mm, Y: 418.0 mm]</span>
+</span>
+<span class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-secondary">
+<span>950nm REFL: 0.814</span>
+</span>
+</div>
+</div>
+<!-- Main High-Resolution Optical Split Feed -->
+<div id="dropzone" class="relative w-full h-[520px] bg-surface-container-lowest rounded overflow-hidden select-none cursor-pointer border border-white/10 hover:border-primary/40 transition-colors" title="Click or drop image/video to analyze">
+  <div class="w-full h-full grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+    <!-- Left Side: Original Input -->
+    <div class="relative h-full bg-[#090c12] flex items-center justify-center overflow-hidden">
+      <img id="inspector-orig-img" class="hidden w-full h-full object-contain" alt="Original Uploaded Media"/>
+      <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm text-on-surface tracking-wider border border-white/10">
+        ORIGINAL INPUT (IMAGE / MP4 FRAME)
+      </div>
+    </div>
+    <!-- Right Side: AI Segmented Output -->
+    <div class="relative h-full bg-[#07090d] flex items-center justify-center overflow-hidden">
+      <img id="inspector-pred-img" class="hidden w-full h-full object-contain" alt="AI Segmented Output"/>
+      <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-surface-container-lowest/90 font-label-sm text-label-sm text-secondary tracking-wider border border-white/10">
+        AI 7-CLASS SEGMENTED OUTPUT (FPN MiT-B2)
+      </div>
+    </div>
+  </div>
+  <!-- Empty State Upload Hint Overlay -->
+  <div id="inspector-empty-hint" class="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none bg-obsidian/40">
+    <div class="w-12 h-12 rounded-full bg-surface-container border border-white/15 flex items-center justify-center text-primary">
+      <span class="material-symbols-outlined text-2xl">cloud_upload</span>
+    </div>
+    <div class="text-center font-mono text-xs text-slate-300">
+      <div class="font-semibold text-white">Drop an image (.png, .jpg) or video (.mp4) anywhere here</div>
+      <div class="text-slate-400 text-[11px] mt-1">Or click to run real-time 7-class segmentation &amp; ByteTrack inspection</div>
+    </div>
+  </div>
+</div>
+<!-- Radiometric Readout & Reflectance Curves Strip -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- 16-Bit Radiometric Histogram Card -->
+<div class="bg-surface-container-lowest rounded p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-medium text-on-surface">
+<span class="material-symbols-outlined text-xs">bar_chart</span>
+<span>16-BIT RADIOMETRIC INTENSITY HISTOGRAM</span>
+</span>
+<span>NIR SENSOR CH-4 (950nm)</span>
+</div>
+<!-- Dynamic Vector Sparkline / Histogram Bars -->
+<div class="h-20 w-full flex items-end gap-1 pt-2">
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[12%] rounded-t-sm" title="DN 0-4095"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[18%] rounded-t-sm" title="DN 4096-8191"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[28%] rounded-t-sm" title="DN 8192-12287"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[45%] rounded-t-sm" title="DN 12288-16383"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[72%] rounded-t-sm" title="DN 16384-20479"></div>
+<div class="flex-1 bg-primary/80 h-[92%] rounded-t-sm" title="DN 20480-24575 (PCB FR-4 Peak)"></div>
+<div class="flex-1 bg-primary h-[100%] rounded-t-sm" title="DN 24576-28671 (Reflectance Mode)"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[84%] rounded-t-sm" title="DN 28672-32767"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[54%] rounded-t-sm" title="DN 32768-36863"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[38%] rounded-t-sm" title="DN 36864-40959"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[22%] rounded-t-sm" title="DN 40960-45055"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[14%] rounded-t-sm" title="DN 45056-49151"></div>
+<div class="flex-1 bg-secondary h-[40%] rounded-t-sm" title="DN 49152-53247 (Aluminium Peak)"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[25%] rounded-t-sm" title="DN 53248-57343"></div>
+<div class="flex-1 bg-error h-[65%] rounded-t-sm" title="DN 57344-61439 (Battery Pouch Highlight)"></div>
+<div class="flex-1 bg-surface-container-high hover:bg-primary transition-colors h-[8%] rounded-t-sm" title="Saturation Near 65535"></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>0 (Deep Absorb)</span>
+<span>16,384</span>
+<span>32,768 (Mid)</span>
+<span>49,152</span>
+<span>65,535 DN (Sat)</span>
+</div>
+</div>
+<!-- Line Profile Tool: Spectral Reflectance vs Material Fingerprints -->
+<div class="bg-surface-container-lowest rounded p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-medium text-on-surface">
+<span class="material-symbols-outlined text-xs">ssid_chart</span>
+<span>SPECTRAL LINE REFLECTANCE λ (400 - 1100 nm)</span>
+</span>
+<span class="text-primary font-label-sm">BROMINATED POLYMER MATCH</span>
+</div>
+<!-- Custom Inline SVG Reflectance Curve Comparison -->
+<div class="h-20 w-full relative pt-1">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 300 70">
+<!-- Reference Baseline -->
+<line stroke="#31353c" stroke-width="1" x1="0" x2="300" y1="60" y2="60"></line>
+<line stroke="#31353c" stroke-dasharray="2 2" stroke-width="1" x1="0" x2="300" y1="35" y2="35"></line>
+<!-- Pure Copper Lead Wire (Orange / High red/NIR curve) -->
+<path d="M 0,65 Q 60,62 120,50 T 200,20 T 300,10" fill="none" opacity="0.6" stroke="#ffb4ab" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<!-- Silicon Chip Signature (Violet / Stepped bandgap at 1050nm) -->
+<path d="M 0,55 Q 90,52 180,45 T 250,15 T 300,12" fill="none" opacity="0.8" stroke="#d0bcff" stroke-width="1.5"></path>
+<!-- Active Probe Material: PCB Substrate with Brominated Dip at 950nm -->
+<path d="M 0,40 Q 60,25 120,28 T 190,58 T 240,22 T 300,18" fill="none" stroke="#4edea3" stroke-width="2"></path>
+<!-- Current Probe Wavelength Indicator (950nm Marker) -->
+<line stroke="#4cd7f6" stroke-width="1" x1="225" x2="225" y1="0" y2="70"></line>
+<circle cx="225" cy="30" fill="#4cd7f6" r="3"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>VIS (450nm)</span>
+<span>GREEN (532nm)</span>
+<span>RED (650nm)</span>
+<span class="text-secondary font-medium">950nm (SWIR DIP)</span>
+<span>1050nm</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: Extracted Detections Drawer & Hardware Optics Calibration (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Extracted Detections List & Target Telemetry -->
+<div class="bg-surface-container-low rounded-lg p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-base">grain</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Extracted Entities (4 In-Frame)</h2>
+</div>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface font-label-sm text-label-sm">FRAME #184,902</span>
+</div>
+<!-- Material Filter Chips Strip -->
+<div class="flex flex-wrap gap-1">
+<button class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm">ALL (4)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-bright">PCBs</button>
+<button class="px-2 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm hover:bg-surface-bright">ICs</button>
+<button class="px-2 py-0.5 rounded bg-surface-container text-error font-label-sm text-label-sm hover:bg-surface-bright">Hazards (1)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm hover:bg-surface-bright">Alum</button>
+</div>
+<!-- Granular Detection List Cards -->
+<div class="flex flex-col gap-space-xs">
+<!-- Item 1: High Grade PCB -->
+<div class="bg-surface-container-lowest p-space-md rounded border-l-2 border-primary flex flex-col gap-1 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">PCB-9042</span>
+<span class="px-1.5 py-0.2 bg-primary/15 text-primary rounded font-label-sm text-[10px]">High-Grade PCB</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">98.2%</span>
+</div>
+<div class="grid grid-cols-3 gap-1 font-label-sm text-label-sm text-on-surface-variant pt-1">
+<div>AREA: <span class="text-on-surface">3,480 mm²</span></div>
+<div>MASS: <span class="text-on-surface">41.8 g</span></div>
+<div>CM: <span class="text-on-surface">148, 220</span></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">air</span>
+<span>NOZZLE BANK: JETS #08, #09</span>
+</span>
+<span class="text-primary font-medium">→ BIN 1 (CU/AU CELL)</span>
+</div>
+</div>
+<!-- Item 2: Battery Hazard (Annex VII) -->
+<div class="bg-surface-container-lowest p-space-md rounded border-l-2 border-error flex flex-col gap-1 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-error">BATT-0821</span>
+<span class="px-1.5 py-0.2 bg-error/20 text-error rounded font-label-sm text-[10px] font-bold">ANNEX VII HAZARD</span>
+</div>
+<span class="font-label-md text-label-md text-error font-bold">99.1%</span>
+</div>
+<div class="grid grid-cols-3 gap-1 font-label-sm text-label-sm text-on-surface-variant pt-1">
+<div>AREA: <span class="text-on-surface">1,820 mm²</span></div>
+<div>MASS: <span class="text-on-surface">68.4 g</span></div>
+<div>CM: <span class="text-on-surface">512, 114</span></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm pt-1">
+<span class="flex items-center gap-1 text-error font-medium">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+<span>NOZZLE BANK: JETS #18, #19 (8.4 BAR)</span>
+</span>
+<span class="text-error font-bold">→ PURGE BIN 3</span>
+</div>
+</div>
+<!-- Item 3: IC Semiconductor Microchip -->
+<div class="bg-surface-container-lowest p-space-md rounded border-l-2 border-tertiary flex flex-col gap-1 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">CHIP-1104</span>
+<span class="px-1.5 py-0.2 bg-tertiary/15 text-tertiary rounded font-label-sm text-[10px]">IC Microchip (BGA)</span>
+</div>
+<span class="font-label-md text-label-md text-tertiary font-bold">94.6%</span>
+</div>
+<div class="grid grid-cols-3 gap-1 font-label-sm text-label-sm text-on-surface-variant pt-1">
+<div>AREA: <span class="text-on-surface">624 mm²</span></div>
+<div>MASS: <span class="text-on-surface">8.2 g</span></div>
+<div>CM: <span class="text-on-surface">710, 390</span></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary">air</span>
+<span>NOZZLE BANK: JET #24</span>
+</span>
+<span class="text-tertiary font-medium">→ BIN 2 (TACTICAL IC)</span>
+</div>
+</div>
+<!-- Item 4: Heat Sink Aluminum Extrusion -->
+<div class="bg-surface-container-lowest p-space-md rounded border-l-2 border-secondary flex flex-col gap-1 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">SINK-339</span>
+<span class="px-1.5 py-0.2 bg-secondary/15 text-secondary rounded font-label-sm text-[10px]">Extruded Al Heatsink</span>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold">96.0%</span>
+</div>
+<div class="grid grid-cols-3 gap-1 font-label-sm text-label-sm text-on-surface-variant pt-1">
+<div>AREA: <span class="text-on-surface">2,910 mm²</span></div>
+<div>MASS: <span class="text-on-surface">114.2 g</span></div>
+<div>CM: <span class="text-on-surface">284, 452</span></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary">air</span>
+<span>NOZZLE BANK: JETS #11, #12</span>
+</span>
+<span class="text-secondary font-medium">→ BIN 5 (LIGHT METALS)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Optical Sensor Diagnostic & Hardware Tuning Controls -->
+<div class="bg-surface-container-low rounded-lg p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">sensors</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Sensor Calibration</h2>
+</div>
+<span class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            ACTIVE SYNC
+          </span>
+</div>
+<div class="flex flex-col gap-space-md font-label-sm text-label-sm">
+<!-- Slider 1: Exposure Time -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>LINE-SCAN EXPOSURE TIME</span>
+<span class="text-on-surface font-medium">240 µs</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" max="600" min="100" type="range" value="240"/>
+<div class="flex justify-between text-[9px] text-outline">
+<span>100 µs (High Speed)</span>
+<span>600 µs (High Sensitivity)</span>
+</div>
+</div>
+<!-- Slider 2: Strobe Pulse Intensity 950nm -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>950nm NIR STROBE ARRAY POWER</span>
+<span class="text-secondary font-medium">85% (340W)</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" max="100" min="0" type="range" value="85"/>
+<div class="flex justify-between text-[9px] text-outline">
+<span>0% (OFF)</span>
+<span>100% (THERMAL MAX)</span>
+</div>
+</div>
+<!-- Homography Fine Trim & Gain -->
+<div class="grid grid-cols-2 gap-space-md pt-1">
+<div class="flex flex-col gap-1 bg-surface-container-lowest p-2 rounded">
+<span class="text-on-surface-variant">ANALOG GAIN:</span>
+<div class="flex items-center justify-between">
+<span class="text-on-surface font-bold text-label-md">+4.5 dB</span>
+<span class="material-symbols-outlined text-outline text-xs">tune</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 bg-surface-container-lowest p-2 rounded">
+<span class="text-on-surface-variant">HOMOGRAPHY:</span>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold text-label-md">LOCK ±0.04</span>
+<span class="material-symbols-outlined text-primary text-xs">lock</span>
+</div>
+</div>
+</div>
+<!-- Optical Matrix Self-Diagnostic Button -->
+<button class="w-full py-2 bg-surface-container hover:bg-surface-bright text-on-surface rounded font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-sm">restart_alt</span>
+<span>Recalibrate Flat-Field Dark Current</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Telemetry Bar: Frame Scrubber & Anomaly Timeline (Spanning Full Width) -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md mt-space-lg flex flex-col gap-space-xs">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm font-label-sm text-label-sm">
+<div class="flex items-center gap-space-md text-on-surface">
+<span class="flex items-center gap-1 font-bold text-primary">
+<span class="material-symbols-outlined text-sm">history</span>
+<span>HIGH-SPEED BUFFER SCRUBBER (RING BUFFER 10.0 SECONDS)</span>
+</span>
+<span class="text-outline">|</span>
+<span class="text-on-surface-variant">TOTAL CAPTURED FRAMES: <span class="text-on-surface">482,091</span></span>
+<span class="text-outline hidden md:inline">|</span>
+<span class="text-on-surface-variant hidden md:inline">TIME OFFSET: <span class="text-on-surface">-0.000s (LIVE HEAD)</span></span>
+</div>
+<!-- Playback Controls -->
+<div class="flex items-center gap-space-sm">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" title="Previous Anomaly Keyframe">
+<span class="material-symbols-outlined text-sm">skip_previous</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" title="Frame Reverse Step">
+<span class="material-symbols-outlined text-sm">fast_rewind</span>
+</button>
+<button class="px-2 py-0.5 rounded bg-primary text-on-primary font-bold transition-colors" title="Pause / Play Ingestion">
+<span class="material-symbols-outlined text-xs">pause</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" title="Frame Forward Step">
+<span class="material-symbols-outlined text-sm">fast_forward</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" title="Next Anomaly Keyframe">
+<span class="material-symbols-outlined text-sm">skip_next</span>
+</button>
+</div>
+</div>
+<!-- Timeline Scrubber Track with Timestamped Anomaly Flags -->
+<div class="relative w-full h-8 bg-surface-container-lowest rounded overflow-hidden flex items-center px-2">
+<!-- Waveform / Frame Volume Representation -->
+<div class="absolute inset-0 flex items-center justify-between px-1 opacity-25 pointer-events-none">
+<div class="w-1 h-3 bg-on-surface"></div>
+<div class="w-1 h-4 bg-on-surface"></div>
+<div class="w-1 h-5 bg-on-surface"></div>
+<div class="w-1 h-3 bg-on-surface"></div>
+<div class="w-1 h-6 bg-on-surface"></div>
+<div class="w-1 h-4 bg-on-surface"></div>
+<div class="w-1 h-5 bg-on-surface"></div>
+<div class="w-1 h-7 bg-on-surface"></div>
+<div class="w-1 h-4 bg-on-surface"></div>
+<div class="w-1 h-3 bg-on-surface"></div>
+<div class="w-1 h-6 bg-on-surface"></div>
+<div class="w-1 h-4 bg-on-surface"></div>
+<div class="w-1 h-8 bg-on-surface"></div>
+<div class="w-1 h-5 bg-on-surface"></div>
+<div class="w-1 h-3 bg-on-surface"></div>
+<div class="w-1 h-4 bg-on-surface"></div>
+</div>
+<!-- Scrubber Playhead -->
+<div class="absolute left-[88%] inset-y-0 w-0.5 bg-primary z-10 flex flex-col justify-between items-center pointer-events-none">
+<div class="w-2 h-1 bg-primary rounded-b-sm"></div>
+<div class="w-2 h-1 bg-primary rounded-t-sm"></div>
+</div>
+<!-- Anomaly Flag Marker 1: Flame-Retardant Surge -->
+<div class="absolute left-[34%] -top-0.5 z-20 group cursor-pointer">
+<div class="flex items-center gap-1 bg-secondary text-on-secondary font-label-sm text-[9px] px-1.5 py-0.5 rounded shadow">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary"></span>
+<span>BFR Surge (14:22:01)</span>
+</div>
+</div>
+<!-- Anomaly Flag Marker 2: Battery Containment Trigger (Purge Fired) -->
+<div class="absolute left-[62%] -top-0.5 z-20 group cursor-pointer">
+<div class="flex items-center gap-1 bg-error text-on-error font-label-sm text-[9px] px-1.5 py-0.5 rounded font-bold shadow animate-pulse">
+<span class="material-symbols-outlined text-[10px]">dangerous</span>
+<span>Annex VII Battery Purge (14:24:19)</span>
+</div>
+</div>
+<!-- Live Head Indicator Right -->
+<div class="absolute right-2 font-label-sm text-[9px] text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+        LIVE HEAD +0.00ms
+      </div>
+</div>
+<!-- Scrubber Timestamp Annotations -->
+<div class="flex items-center justify-between font-label-sm text-[10px] text-outline pt-0.5">
+<span>14:20:00.000 (-10.00s)</span>
+<span>14:22:00.000 (-8.00s)</span>
+<span>14:24:00.000 (-6.00s)</span>
+<span>14:26:00.000 (-4.00s)</span>
+<span>14:28:00.000 (-2.00s)</span>
+<span class="text-primary font-bold">14:30:00.000 (NOW)</span>
+</div>
+</div>
+</div></main>
+<!-- ================= COMPACT CALM INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface-container-low px-gutter-desktop py-space-md border-t border-surface-container-highest/40">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>SPECTRA-SORT INDUSTRIAL OS • KERNEL 4.19-RT</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="text-primary">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>•</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+<script src="/static/js/spectra_app.js"></script>
+</body></html>

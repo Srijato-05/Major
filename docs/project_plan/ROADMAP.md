@@ -86,13 +86,13 @@ Although initial boilerplate, a DeepLabV3-ResNet50 checkpoint (`models/checkpoin
 ### Phase 4 — Dashboard Completion & Real-Time Optimization
 *Goal: Wire all UI controls, add live analytics, and target `< 20 ms` (`≥ 50 FPS`) inference.*
 
-- [ ] **Wire Broken / Missing UI Controls**:
+- [x] **Wire Broken / Missing UI Controls**:
   - Connect the **Detection Confidence slider** to `src/models/inference_engine.py` (removing hardcoded `0.58` / `0.45` thresholds).
-  - Connect the **Belt Speed slider** to the continuous conveyor scroll step rate.
-  - Implement `.mp4` video upload processing in `/api/upload` (`src/ui/app.py`).
-  - Replace the hardcoded GPU badge in `src/ui/templates/index.html` with live device status and expand the accuracy panel to show all foreground classes (including Battery Annex VII Recall/F1).
-- [ ] **Live Analytics Charts**:
-  - Add real-time charts for throughput (`kg/hr`), per-bin purity/recovery (`%`), economic yield (`€/hr`), and pipeline latency (`ms`).
+  - Connect the **Belt Speed slider** to the continuous conveyor scroll step rate (`simulator.set_belt_speed()`).
+  - Implement `.mp4`/`.avi`/`.mov` video upload processing in `/api/upload` (`src/ui/app.py`).
+  - Replace the hardcoded GPU badge in `src/ui/templates/index.html` with live device status and expand the accuracy panel to show all 6 foreground classes (including Battery Annex VII Recall/F1) plus 64-nozzle manifold telemetry.
+- [x] **Live Analytics Charts**:
+  - Add real-time Canvas charts for throughput (`kg/hr`), per-bin purity (`%`), economic yield (`€/hr`), and pipeline latency (`ms`).
 - [ ] **Inference Acceleration & Export**:
   - Implement FP16 inference and ONNX Runtime export/benchmarking to measure speedup toward the `< 20 ms/frame` real-time target.
 

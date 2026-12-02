@@ -307,3 +307,122 @@ td {
 .tag-battery { background: rgba(239, 68, 68, 0.2); color: var(--accent-danger); }
 .tag-bfr { background: rgba(245, 158, 11, 0.2); color: var(--accent-warning); }
 .tag-metal { background: rgba(0, 242, 254, 0.2); color: var(--accent-cyan); }
+
+/* 6-Class Perception Grid */
+.class-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.class-metric-chip {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.class-metric-chip span {
+  color: var(--text-muted);
+}
+
+.class-metric-chip strong {
+  color: var(--text-main);
+  font-size: 12px;
+}
+
+.class-metric-chip.chip-hazard {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+/* 64-Nozzle Manifold Strip */
+.nozzle-panel {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 10px;
+}
+
+.nozzle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nozzle-bar {
+  display: grid;
+  grid-template-columns: repeat(64, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+
+.nozzle-cell {
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.09);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nozzle-cell.active {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* Live Analytics Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.chart-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 140px;
+  display: block;
+}
+
+@media (max-width: 1280px) {
+  .grid-main {
+    grid-template-columns: 1fr;
+  }
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .class-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

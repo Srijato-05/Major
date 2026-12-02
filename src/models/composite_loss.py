@@ -46,8 +46,9 @@ class DiceLoss(nn.Module):
 
 class CompositeSegmentationLoss(nn.Module):
     """
-    Formulates the composite loss balancing multi-class cross-entropy (or focal CE) and Dice loss:
-    L_total = lambda_cls * L_CE/Focal + lambda_mask * L_Dice
+    Formulates the composite loss balancing multi-class cross-entropy (or focal CE), Dice loss,
+    and optional Lovasz-Softmax loss (directly optimizing mIoU):
+    L_total = lambda_cls * L_CE/Focal + lambda_mask * L_Dice + lambda_lovasz * L_Lovasz
     """
 
     def __init__(
@@ -56,16 +57,23 @@ class CompositeSegmentationLoss(nn.Module):
         lambda_cls: float = 0.5,
         lambda_mask: float = 2.5,
         class_weights: torch.Tensor = None,
-        focal_gamma: float = 0.0
+        focal_gamma: float = 0.0,
+        lambda_lovasz: float = 0.5,
     ):
         super().__init__()
         self.num_classes = num_classes
         self.lambda_cls = lambda_cls
         self.lambda_mask = lambda_mask
+        self.lambda_lovasz = float(lambda_lovasz)
         self.focal_gamma = focal_gamma
         self.register_buffer("class_weights", class_weights if class_weights is not None else None)
         self.ce_loss = nn.CrossEntropyLoss(weight=class_weights)
         self.dice_loss = DiceLoss()
+        try:
+            import segmentation_models_pytorch as smp
+            self.lovasz_loss = smp.losses.LovaszLoss(mode="multiclass")
+        except Exception:
+            self.lovasz_loss = None
 
     def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> Dict[str, torch.Tensor]:
         if self.focal_gamma > 0.0:
@@ -83,8 +91,15 @@ class CompositeSegmentationLoss(nn.Module):
         l_dice = self.dice_loss(logits, targets)
         l_total = self.lambda_cls * l_ce + self.lambda_mask * l_dice
 
+        if self.lovasz_loss is not None and self.lambda_lovasz > 0.0:
+            l_lovasz = self.lovasz_loss(logits, targets.long())
+            l_total = l_total + self.lambda_lovasz * l_lovasz
+        else:
+            l_lovasz = torch.zeros_like(l_total)
+
         return {
             "loss_total": l_total,
             "loss_ce": l_ce,
-            "loss_dice": l_dice
+            "loss_dice": l_dice,
+            "loss_lovasz": l_lovasz,
         }

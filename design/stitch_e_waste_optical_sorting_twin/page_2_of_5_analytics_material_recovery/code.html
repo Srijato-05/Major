@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#3c4a42",
+            "primary-fixed-dim": "#4edea3",
+            "surface-bright": "#353940",
+            "primary-container": "#10b981",
+            "inverse-surface": "#dfe2eb",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-primary": "#003824",
+            "secondary": "#4cd7f6",
+            "surface-variant": "#31353c",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary-container": "#00422b",
+            "surface-dim": "#10141a",
+            "on-surface-variant": "#bbcabf",
+            "surface-container": "#1c2026",
+            "tertiary-container": "#b090ff",
+            "surface-container-highest": "#31353c",
+            "on-secondary": "#003640",
+            "inverse-primary": "#006c49",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface": "#10141a",
+            "surface-container-low": "#181c22",
+            "primary": "#4edea3",
+            "secondary-fixed": "#acedff",
+            "on-tertiary": "#3c0091",
+            "on-background": "#dfe2eb",
+            "on-secondary-fixed": "#001f26",
+            "on-primary-fixed-variant": "#005236",
+            "error-container": "#93000a",
+            "secondary-container": "#03b5d3",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "inverse-on-surface": "#2d3137",
+            "tertiary-fixed": "#e9ddff",
+            "error": "#ffb4ab",
+            "tertiary": "#d0bcff",
+            "on-primary-fixed": "#002113",
+            "on-surface": "#dfe2eb",
+            "on-secondary-container": "#00424e",
+            "on-tertiary-fixed": "#23005c",
+            "surface-container-high": "#262a31",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-tint": "#4edea3",
+            "on-tertiary-fixed-variant": "#5516be",
+            "background": "#10141a",
+            "outline": "#86948a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-lg": "0.75rem",
+            "gutter-desktop": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.5rem",
+            "space-xl": "1rem",
+            "space-xs": "0.125rem",
+            "margin": "1rem",
+            "space-sm": "0.25rem",
+            "margin-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-xl-mobile": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-lg": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["JetBrains Mono"],
+            "headline-xl": ["Geist"]
+          },
+          fontSize: {
+            "headline-xl-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "13px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["11px", { "lineHeight": "15px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "15px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #10141a;
+        color: #dfe2eb;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0e14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262a31;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #353940;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+<header class="w-full bg-surface-container-low fixed top-0 left-0 right-0 z-50">
+<div class="px-gutter-desktop h-14 flex items-center justify-between gap-space-lg">
+<!-- Brand & Line Identifier -->
+<div class="flex items-center gap-space-lg shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-base">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-md text-label-md tracking-wider text-on-surface">
+<span class="font-bold">SPECTRA</span><span class="text-primary">//</span><span>SORT</span>
+<span class="text-label-sm font-label-sm text-primary bg-surface-container-highest px-1.5 py-0.5 rounded ml-1">V4.2</span>
+</div>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs text-label-sm font-label-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>OPTICAL CELL 04-B</span>
+<span class="text-outline">•</span><span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-semibold font-label-sm text-label-sm">PAGE 2 OF 5</span></div>
+</div>
+<!-- 5 Seamless Persistent Tabs with Pill Indicator Strategy -->
+<nav class="hidden md:flex items-center gap-space-xs p-1 bg-surface-container-lowest rounded-full" data-active-classes="bg-surface-container-highest text-on-surface font-medium shadow-sm"><a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="live-operations" href="#">Live Operations</a><a class="px-space-lg py-1 rounded-full bg-surface-container-highest text-on-surface font-medium shadow-sm text-body-md transition-colors" data-path="analytics-material-recovery" href="#">Analytics &amp; Recovery</a><a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="ai-model-benchmark-lab" href="#">AI Model Lab</a><a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="media-inspector" href="#">Media Inspector</a><a class="px-space-lg py-1 rounded-full text-on-surface-variant font-body-md text-body-md transition-colors hover:text-on-surface" data-path="system-compliance" href="#">System &amp; Compliance</a></nav>
+<!-- Persistent Hardware & Compute Badges -->
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm shrink-0">
+<div class="hidden lg:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant">
+<span class="text-outline">CUDA</span>
+<span class="text-on-surface font-medium">GTX 1650</span>
+<span class="text-outline">•</span>
+<span>62°C</span>
+<span class="text-outline">•</span>
+<span class="text-primary font-medium">84%</span>
+</div>
+<div class="hidden xl:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant">
+<span class="text-outline">NET</span>
+<span class="text-secondary font-medium">MiT-B2 4-Ch</span>
+</div>
+<div class="flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-medium">48.2 FPS</span>
+<span class="text-outline">•</span>
+<span class="text-primary font-medium">18.2 ms</span>
+</div>
+<div class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold tracking-wider">
+          STREAMING
+        </div>
+</div>
+</div>
+</header>
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="pt-14 w-full min-h-[calc(100vh-44px)] px-gutter-desktop py-space-lg flex flex-col gap-space-lg"><div class="flex flex-col w-full">
+<!-- ================= TOP HEADER BAR & CONTROLS ================= -->
+<div class="w-full flex flex-col md:flex-row md:items-center justify-between gap-space-lg mb-space-xl">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Analytics &amp; Material Recovery Telemetry</h1>
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-wider">Shift 02 Active</span><span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold uppercase tracking-wider">[PAGE 2 OF 5]</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Live continuous mass tracking, recovery yields, and conveyor pneumatic sorting efficiency across Shift 02
+      </p>
+</div>
+<!-- Time range selector & Data Export Buttons -->
+<div class="flex items-center flex-wrap gap-space-sm self-start md:self-auto">
+<div class="flex items-center p-1 bg-surface-container-lowest rounded-lg">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" onclick="setActiveTime(this)">Last 1h</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-highest text-primary font-semibold transition-colors" onclick="setActiveTime(this)">Shift 02 [Live]</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" onclick="setActiveTime(this)">24h</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" onclick="setActiveTime(this)">7d</button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-sm text-label-sm" title="Export Raw Stream CSV">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>CSV Telemetry</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-sm text-label-sm" title="Export Shift JSON Report">
+<span class="material-symbols-outlined text-sm">code</span>
+<span>JSON Report</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ================= TOP METRIC KPI ROW (4 SPACIOUS CARDS) ================= -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-xl">
+<!-- Card 1: Total Mass Processed -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2">
+<span class="uppercase tracking-wider">Total Mass Processed</span>
+<span class="material-symbols-outlined text-base text-outline">scale</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight">38.64</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">tonnes</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 96.6%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Target: <strong class="text-on-surface">40.0 t</strong></span>
+<span class="text-primary font-medium">Pace: 4,820 kg/hr</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Composite Recovery Rate -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary/5 rounded-full pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2">
+<span class="uppercase tracking-wider">Composite Recovery Rate</span>
+<span class="material-symbols-outlined text-base text-outline">autorenew</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight">96.85%</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> +1.4%
+        </span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 96.85%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Target: <strong class="text-on-surface">95.0%</strong></span>
+<span>Baseline Yield Verified</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Annex VII Hazardous Interception -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/5 rounded-full pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2">
+<span class="uppercase tracking-wider">Hazard Interception</span>
+<span class="material-symbols-outlined text-base text-error">warning</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight">100.0%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EU WEEE</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 100%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Isolated: <strong class="text-on-surface">2,418 units</strong></span>
+<span class="text-primary font-medium">0 Breach</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Average Pneumatic Strike Latency -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2">
+<span class="uppercase tracking-wider">Pneumatic Strike Latency</span>
+<span class="material-symbols-outlined text-base text-outline">speed</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-headline-xl text-headline-xl text-primary tracking-tight">18.2</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">ms</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 91%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Safety Ceil: <strong class="text-on-surface">20.0 ms</strong></span>
+<span class="text-primary">Sub-20ms OK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= PRIMARY CHARTS SECTION (2 COLUMNS) ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-xl">
+<!-- Chart 1: Throughput & Conveyor Load Trend -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Throughput &amp; Conveyor Load Trend</h2>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Real-time load rate against 4,500 kg/hr nominal target baseline</p>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm shrink-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 bg-primary"></span>
+<span class="text-on-surface">Live (4,820 kg/hr)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 bg-outline opacity-60"></span>
+<span class="text-on-surface-variant">4,500 Base</span>
+</div>
+</div>
+</div>
+<!-- High-resolution SVG Metric Graph -->
+<div class="w-full h-56 bg-surface-container-lowest rounded-lg p-3 relative flex flex-col justify-between overflow-hidden">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 600 200">
+<defs>
+<lineargradient id="primaryFlowGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Grid Guides -->
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="40" y2="40"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="80" y2="80"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="120" y2="120"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="160" y2="160"></line>
+<!-- 4,500 kg/hr Nominal Baseline (dashed) -->
+<line class="text-outline" opacity="0.65" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="0" x2="600" y1="90" y2="90"></line>
+<text class="text-outline font-label-sm" fill="currentColor" font-size="9" text-anchor="end" x="590" y="86">NOMINAL 4,500 kg/hr</text>
+<!-- Gradient Area under Curve -->
+<path d="M 0 130 Q 50 120 100 110 T 200 95 T 300 85 T 400 75 T 500 68 T 570 54 L 570 200 L 0 200 Z" fill="url(#primaryFlowGrad)"></path>
+<!-- Real-Time Mass Flow Line -->
+<path d="M 0 130 Q 50 120 100 110 T 200 95 T 300 85 T 400 75 T 500 68 T 570 54" stroke="#4edea3" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Live Endpoint Target Glow -->
+<circle class="animate-pulse" cx="570" cy="54" fill="#4edea3" r="5"></circle>
+<circle cx="570" cy="54" opacity="0.4" r="9" stroke="#4edea3" stroke-width="1.5"></circle>
+</svg>
+<!-- Coordinate Legend Strip -->
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>08:00 (Shift Start)</span>
+<span>10:00</span>
+<span>12:00</span>
+<span>14:00</span>
+<span class="text-primary font-medium">15:45 (T-Live: 4,820 kg/hr)</span>
+</div>
+</div>
+<!-- Quick Sub-telemetry strip -->
+<div class="grid grid-cols-3 gap-2 mt-3 pt-3 bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Min Ingest</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">4,190 kg/hr</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Max Surge</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">5,140 kg/hr</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Conveyor Speed</span>
+<span class="font-label-md text-label-md text-primary font-semibold">3.24 m/s</span>
+</div>
+</div>
+</div>
+<!-- Chart 2: Pneumatic Ejection Latency Distribution -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pneumatic Ejection Latency Distribution</h2>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">NOMINAL</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Valve solenoid trigger latency with 20.0 ms hard industrial cutoff threshold</p>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm shrink-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 bg-secondary"></span>
+<span class="text-on-surface">Mean (18.2 ms)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-0.5 bg-error"></span>
+<span class="text-error">20.0 ms Safety Cap</span>
+</div>
+</div>
+</div>
+<!-- Latency Distribution SVG -->
+<div class="w-full h-56 bg-surface-container-lowest rounded-lg p-3 relative flex flex-col justify-between overflow-hidden">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 600 200">
+<defs>
+<lineargradient id="latencyHistGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4cd7f6" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#4cd7f6" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Guides -->
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="50" y2="50"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="100" y2="100"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="150" y2="150"></line>
+<!-- 20.0 ms Hard Limit (Red vertical horizon line) -->
+<line stroke="#ffb4ab" stroke-dasharray="4 2" stroke-width="2" x1="510" x2="510" y1="0" y2="180"></line>
+<text class="font-label-sm" fill="#ffb4ab" font-size="9" font-weight="600" text-anchor="end" x="502" y="30">LIMIT: 20.0ms</text>
+<!-- Distribution Curve (Gaussian Centered at ~18.2 ms) -->
+<path d="M 40 180 Q 150 180 250 170 C 330 160 380 90 420 30 C 445 20 460 70 480 120 C 500 160 520 176 560 180 Z" fill="url(#latencyHistGrad)"></path>
+<path d="M 40 180 Q 150 180 250 170 C 330 160 380 90 420 30 C 445 20 460 70 480 120 C 500 160 520 176 560 180" stroke="#4cd7f6" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Jitter Points / Valve strikes -->
+<circle cx="420" cy="30" fill="#4cd7f6" r="4"></circle>
+<circle cx="400" cy="50" fill="#4cd7f6" opacity="0.6" r="2.5"></circle>
+<circle cx="435" cy="42" fill="#4cd7f6" opacity="0.8" r="3"></circle>
+<circle cx="455" cy="85" fill="#4cd7f6" opacity="0.5" r="2"></circle>
+</svg>
+<!-- Coordinate Latency Scale -->
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>12.0 ms</span>
+<span>14.5 ms</span>
+<span>16.0 ms</span>
+<span class="text-secondary font-medium">18.2 ms (Mode)</span>
+<span class="text-error font-medium">20.0 ms [Hard Limit]</span>
+<span>22.0 ms</span>
+</div>
+</div>
+<!-- Quick Sub-telemetry strip -->
+<div class="grid grid-cols-3 gap-2 mt-3 pt-3 bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accumulator Press</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">8.24 bar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Air Jet Nozzle Duty</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">41.8%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sub-20ms Compliance</span>
+<span class="font-label-md text-label-md text-primary font-semibold">99.98%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= CRITICAL RAW MATERIALS (CRM) RECOVERY TRACKER ================= -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">view_in_ar</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">EU Critical Raw Materials (CRM) Recovery Tracker</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">High-affinity physical separation yields from WEEE shredder output (EU Critical Raw Materials Act 2024 compliance)</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Validated Net Mass:</span>
+<span class="font-label-md text-label-md text-primary font-semibold">3,306.76 kg CRM Recovered</span>
+</div>
+</div>
+<!-- 6 Material Recovery Gauges Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-lg">
+<!-- CRM 1: Gold (Au) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Gold (Au)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PCB contact fingers</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">4.82 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-primary font-medium">97.4% Yield</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#10b981] h-full rounded-full transition-all duration-500" style="width: 97.4%;"></div>
+</div>
+</div>
+<!-- CRM 2: Copper (Cu) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#f97316]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Copper (Cu)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Harnesses &amp; traces</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">1,420 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-[#f97316] font-medium">96.0% Yield</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#f97316] h-full rounded-full transition-all duration-500" style="width: 96.0%;"></div>
+</div>
+</div>
+<!-- CRM 3: Palladium (Pd) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Palladium (Pd)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">BGA wirebonds</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">0.94 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">95.8% Yield</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#8b5cf6] h-full rounded-full transition-all duration-500" style="width: 95.8%;"></div>
+</div>
+</div>
+<!-- CRM 4: Cobalt (Co) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Cobalt (Co)</span>
+</div>
+<span class="font-label-sm text-label-sm text-error">Battery isolation pit</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">184 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-error font-medium">100.0% Isolated</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#ef4444] h-full rounded-full transition-all duration-500" style="width: 100%;"></div>
+</div>
+</div>
+<!-- CRM 5: Lithium (Li) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Lithium (Li)</span>
+</div>
+<span class="font-label-sm text-label-sm text-error">Annex VII sealed cells</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">76 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-error font-medium">100.0% Isolated</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#ef4444] h-full rounded-full transition-all duration-500" style="width: 100%;"></div>
+</div>
+</div>
+<!-- CRM 6: Aluminum (Al) -->
+<div class="bg-surface-container rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Aluminum (Al)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Extruded heat sinks</span>
+</div>
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">1,620 <span class="font-label-sm text-label-sm text-on-surface-variant">kg</span></span>
+<span class="font-label-sm text-label-sm text-[#06b6d4] font-medium">98.1% Yield</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden">
+<div class="bg-[#06b6d4] h-full rounded-full transition-all duration-500" style="width: 98.1%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= PER-BIN SORTING PURITY & RECOVERY RATE GRID ================= -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Per-Bin Sorting Purity &amp; Recovery Rate Matrix</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Physical optical sorting metrics per pneumatic drop receptacle across 6 material classes</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Active Pneumatic Diverters 1–6 Online</span>
+</div>
+</div>
+<!-- Responsive Table with tabular monospaced alignment -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l">Receptacle &amp; Stream</th>
+<th class="py-2.5 px-3">Classification Tag</th>
+<th class="py-2.5 px-3">Accumulated Mass</th>
+<th class="py-2.5 px-3">Sorting Purity</th>
+<th class="py-2.5 px-3">Recovery Rate</th>
+<th class="py-2.5 px-3 rounded-r text-right">Physical Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/20 font-label-md text-label-md">
+<!-- Bin 1: CRM Gold / High-Grade PCB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+<span>Bin 01: CRM Gold / High-Grade PCB</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#10b981]/10 text-[#10b981]">
+                HIGH-PRECIOUS
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">1,240 kg</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium w-12">99.1%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#10b981] h-full rounded-full" style="width: 99.1%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-primary font-medium w-12">97.4%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-primary h-full rounded-full" style="width: 97.4%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-primary font-label-sm text-label-sm">OPTIMAL FILL (62%)</span>
+</td>
+</tr>
+<!-- Bin 2: Silicon IC Molds & Dies -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]"></span>
+<span>Bin 02: Silicon IC Molds &amp; Dies</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#8b5cf6]/10 text-[#8b5cf6]">
+                SEMICONDUCTOR
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">312 kg</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium w-12">97.4%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#8b5cf6] h-full rounded-full" style="width: 97.4%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-tertiary font-medium w-12">95.8%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-tertiary h-full rounded-full" style="width: 95.8%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-on-surface-variant font-label-sm text-label-sm">NORMAL (28%)</span>
+</td>
+</tr>
+<!-- Bin 3: Annex VII Battery Hazard -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>
+<span>Bin 03: Annex VII Battery Hazard</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#ef4444]/15 text-[#ef4444]">
+                CRITICAL HAZARD
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">2,418 units</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-error font-medium w-12">100.0%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#ef4444] h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-error font-medium w-12">100.0%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#ef4444] h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-error font-semibold font-label-sm text-label-sm">NITROGEN FLOOD ACTIVE</span>
+</td>
+</tr>
+<!-- Bin 4: BFR Halogenated Polymers -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>
+<span>Bin 04: BFR Halogenated Polymers</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#f59e0b]/10 text-[#f59e0b]">
+                FLAME-RETARDANT
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">890 kg</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium w-12">96.8%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#f59e0b] h-full rounded-full" style="width: 96.8%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-[#f59e0b] font-medium w-12">94.2%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#f59e0b] h-full rounded-full" style="width: 94.2%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-on-surface-variant font-label-sm text-label-sm">NORMAL (54%)</span>
+</td>
+</tr>
+<!-- Bin 5: Al/Fe Heat Sinks & Chassis -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span>
+<span>Bin 05: Al/Fe Heat Sinks &amp; Chassis</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#06b6d4]/10 text-[#06b6d4]">
+                METALLIC BULK
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">1,620 kg</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium w-12">98.6%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#06b6d4] h-full rounded-full" style="width: 98.6%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-[#06b6d4] font-medium w-12">98.1%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#06b6d4] h-full rounded-full" style="width: 98.1%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-primary font-label-sm text-label-sm">CYCLE DISCHARGE SCHEDULED</span>
+</td>
+</tr>
+<!-- Bin 6: Copper Wire Harnesses -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2 font-semibold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#f97316]"></span>
+<span>Bin 06: Copper Wire Harnesses</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-[#f97316]/10 text-[#f97316]">
+                HIGH-CONDUCTIVITY
+              </span>
+</td>
+<td class="py-3 px-3 text-on-surface font-semibold">348 kg</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium w-12">95.2%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#f97316] h-full rounded-full" style="width: 95.2%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="text-[#f97316] font-medium w-12">96.0%</span>
+<div class="w-24 bg-surface-container-lowest h-1.5 rounded-full overflow-hidden hidden sm:block">
+<div class="bg-[#f97316] h-full rounded-full" style="width: 96.0%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="text-on-surface-variant font-label-sm text-label-sm">NORMAL (31%)</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<script>
+  function setActiveTime(button) {
+    const parent = button.parentElement;
+    const buttons = parent.querySelectorAll('button');
+    buttons.forEach(btn => {
+      btn.className = "px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors";
+    });
+    button.className = "px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-highest text-primary font-semibold transition-colors";
+  }
+</script></main>
+<!-- ================= COMPACT CALM INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface-container-low px-gutter-desktop py-space-md">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>SPECTRA-SORT INDUSTRIAL OS • KERNEL 4.19-RT</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="text-primary">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>•</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+</body></html>

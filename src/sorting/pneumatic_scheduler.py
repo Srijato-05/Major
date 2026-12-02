@@ -72,6 +72,7 @@ class PneumaticActuatorScheduler:
             total_nozzles if total_nozzles is not None else pneu_cfg.get("total_nozzles", 64)
         )
         self.speed_mps = float(speed_mps if speed_mps is not None else conv_cfg.get("speed_mps", 2.5))
+        self.pulse_duration_ms = float(pneu_cfg.get("pulse_duration_ms", 20.0))
         self.eject_classes = eject_classes if eject_classes is not None else {1, 2, 3, 4, 5, 6}
 
         self._queue: List[ActuationPulse] = []
@@ -95,12 +96,13 @@ class PneumaticActuatorScheduler:
         target_bin: str,
         speed_mps: Optional[float] = None,
         now_ns: Optional[int] = None,
-        pulse_duration_ms: float = 20.0,
+        pulse_duration_ms: Optional[float] = None,
     ) -> Optional[ActuationPulse]:
         """Updates tracklet FSM state and schedules a pneumatic pulse once confirmed."""
         if now_ns is None:
             now_ns = time.monotonic_ns()
         belt_speed = float(speed_mps if speed_mps is not None else self.speed_mps)
+        dur_ms = float(pulse_duration_ms if pulse_duration_ms is not None else self.pulse_duration_ms)
 
         if track_id not in self.items:
             self.items[track_id] = ItemLifecycleRecord(
@@ -136,7 +138,7 @@ class PneumaticActuatorScheduler:
             pulse = ActuationPulse(
                 t_fire_ns=t_fire_ns,
                 valve_idx=valve_idx,
-                pulse_duration_ms=pulse_duration_ms,
+                pulse_duration_ms=dur_ms,
                 track_id=track_id,
                 class_id=class_id,
                 target_bin=target_bin,
@@ -168,8 +170,11 @@ class PneumaticActuatorScheduler:
         return {
             "total_scheduled": self.total_scheduled,
             "total_ejected": self.total_ejected,
+            "total_fired": self.total_ejected,
             "total_missed": self.total_missed,
             "pending_pulses": len(self._queue),
+            "active_items": len(self._queue),
             "active_nozzles": list(self.last_fired_nozzles),
+            "pulse_duration_ms": self.pulse_duration_ms,
         }
 

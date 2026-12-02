@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#3c4a42",
+            "primary-fixed-dim": "#4edea3",
+            "surface-bright": "#353940",
+            "primary-container": "#10b981",
+            "inverse-surface": "#dfe2eb",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-primary": "#003824",
+            "secondary": "#4cd7f6",
+            "surface-variant": "#31353c",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-lowest": "#0a0e14",
+            "on-primary-container": "#00422b",
+            "surface-dim": "#10141a",
+            "on-surface-variant": "#bbcabf",
+            "surface-container": "#1c2026",
+            "tertiary-container": "#b090ff",
+            "surface-container-highest": "#31353c",
+            "on-secondary": "#003640",
+            "inverse-primary": "#006c49",
+            "tertiary-fixed-dim": "#d0bcff",
+            "surface": "#10141a",
+            "surface-container-low": "#181c22",
+            "primary": "#4edea3",
+            "secondary-fixed": "#acedff",
+            "on-tertiary": "#3c0091",
+            "on-background": "#dfe2eb",
+            "on-secondary-fixed": "#001f26",
+            "on-primary-fixed-variant": "#005236",
+            "error-container": "#93000a",
+            "secondary-container": "#03b5d3",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "inverse-on-surface": "#2d3137",
+            "tertiary-fixed": "#e9ddff",
+            "error": "#ffb4ab",
+            "tertiary": "#d0bcff",
+            "on-primary-fixed": "#002113",
+            "on-surface": "#dfe2eb",
+            "on-secondary-container": "#00424e",
+            "on-tertiary-fixed": "#23005c",
+            "surface-container-high": "#262a31",
+            "on-secondary-fixed-variant": "#004e5c",
+            "surface-tint": "#4edea3",
+            "on-tertiary-fixed-variant": "#5516be",
+            "background": "#10141a",
+            "outline": "#86948a"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-lg": "0.75rem",
+            "gutter-desktop": "1rem",
+            "gutter": "0.75rem",
+            "space-md": "0.5rem",
+            "space-xl": "1rem",
+            "space-xs": "0.125rem",
+            "margin": "1rem",
+            "space-sm": "0.25rem",
+            "margin-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-xl-mobile": ["Geist"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "body-sm": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-lg": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["JetBrains Mono"],
+            "headline-xl": ["Geist"]
+          },
+          fontSize: {
+            "headline-xl-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "13px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["11px", { "lineHeight": "15px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "15px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #10141a;
+        color: #dfe2eb;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0e14;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262a31;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #353940;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-surface antialiased" data-page="model-lab">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+{% include "_navbar.html" %}
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="pt-4 w-full min-h-[calc(100vh-44px)] px-gutter-desktop py-space-lg flex flex-col gap-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- ================= SUB-HEADER & RUN LAB CONTROLS ================= -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low px-margin py-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-lg text-headline-lg text-on-surface">AI Model &amp; Benchmark Lab</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-primary-container/20 text-primary uppercase tracking-wider font-semibold">Evaluation Run #0842-MS</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> FPN MiT-B2 4-Ch
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Held-out test set evaluation (842 multispectral RGB+NIR captures) • Resolution: 1024×1024 • Multispectral SWIR 950nm fused
+      </p>
+</div>
+<!-- Checkpoint Info & Action Pill -->
+<div class="flex items-center gap-space-sm flex-wrap shrink-0">
+<div class="flex items-center gap-space-xs px-3 py-1.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-outline">CKPT:</span>
+<span class="text-primary font-mono font-medium">epoch-120-best.pt</span>
+<span class="text-outline">•</span>
+<span class="text-outline">LATENCY:</span>
+<span class="text-secondary font-mono font-medium">14.2 ms/frame</span>
+</div>
+<button class="flex items-center gap-space-xs px-4 py-1.5 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-sm" id="runBenchmarkBtn">
+<span class="material-symbols-outlined text-sm">play_arrow</span>
+<span>Run Benchmark Suite</span>
+</button>
+<button class="flex items-center gap-space-xs px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span>Hyperparams</span>
+</button>
+</div>
+</section>
+<!-- ================= BENCHMARK SUMMARY KPI CARDS ================= -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Mean IoU -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="tracking-wider uppercase">Mean IoU (mIoU)</span>
+<span class="material-symbols-outlined text-primary text-base">pie_chart</span>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span id="lab-miou" class="font-label-lg text-headline-xl text-on-surface font-bold font-mono">80.28%</span>
+<span class="font-label-sm text-label-sm text-primary font-mono font-medium flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> +7.14%
+        </span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-700" style="width: 80.28%"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-2">vs. 73.14% RGB-only baseline FPN</span>
+</div>
+<!-- Card 2: Overall Pixel Accuracy -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="tracking-wider uppercase">Overall Pixel Accuracy</span>
+<span class="material-symbols-outlined text-secondary text-base">center_focus_strong</span>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span id="lab-oa" class="font-label-lg text-headline-xl text-on-surface font-bold font-mono">94.93%</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono font-medium flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> +3.41%
+        </span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-700" style="width: 94.93%"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-2">Total evaluated: 882.9M px mask</span>
+</div>
+<!-- Card 3: Mean F1 / Dice -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="tracking-wider uppercase">Mean F1 / Dice Score</span>
+<span class="material-symbols-outlined text-tertiary text-base">dataset</span>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span id="lab-mf1" class="font-label-lg text-headline-xl text-on-surface font-bold font-mono">88.72%</span>
+<span class="font-label-sm text-label-sm text-tertiary font-mono font-medium flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> +5.89%
+        </span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full transition-all duration-700" style="width: 88.72%"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-2">Harmonic balance Across all 7 classes</span>
+</div>
+<!-- Card 4: Optical Homography RMS -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="tracking-wider uppercase">Homography RMS Error</span>
+<span class="material-symbols-outlined text-primary-fixed text-base">straighten</span>
+</div>
+<div class="my-space-md flex items-baseline gap-space-sm">
+<span class="font-label-lg text-headline-xl text-on-surface font-bold font-mono">0.042<span class="text-headline-sm font-normal text-on-surface-variant"> px</span></span>
+<span class="font-label-sm text-label-sm text-primary font-mono font-medium flex items-center">
+          SUB-PIXEL
+        </span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-fixed h-full rounded-full transition-all duration-700" style="width: 96%"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-2">RGB-to-SWIR spatial warp matrix aligned</span>
+</div>
+</section>
+<!-- ================= ROW: ABLATION STUDY & SPECTRAL CHANNELS ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left: 4-Channel Ablation Study Detail (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm">
+<div class="flex flex-col gap-space-xs mb-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Multispectral Architecture Ablation</span>
+<span class="font-label-sm text-label-sm text-outline font-mono">Δ NIR vs RGB Baseline</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">4-Channel RGB+NIR (950nm) Discriminative Lift</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Integrating narrow-band 950nm SWIR illumination exposes molecular absorption bands invisible to standard 3-channel trichromatic optical heads.
+        </p>
+</div>
+<!-- Ablation Delta Bars -->
+<div class="flex flex-col gap-space-md my-space-sm">
+<!-- Metric 1: BFR Polymer -->
+<div class="flex flex-col gap-1 bg-surface-container p-space-md rounded">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span> BFR Polymer vs Inert Plastics
+            </span>
+<span class="text-primary font-mono font-bold">+14.6% IoU (64.2% → 78.8%)</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-full bg-surface-container-highest rounded-full h-2 flex overflow-hidden">
+<div class="bg-outline h-full" style="width: 64.2%"></div>
+<div class="bg-primary h-full animate-pulse" style="width: 14.6%"></div>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Brominated flame retardants display distinctive SWIR reflectance dips at 930-960nm, preventing toxic WEEE mixing.</span>
+</div>
+<!-- Metric 2: Black Wire Harness -->
+<div class="flex flex-col gap-1 bg-surface-container p-space-md rounded">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#f97316]"></span> Black Wire Harness vs Rubber Conveyor Belt
+            </span>
+<span class="text-primary font-mono font-bold">+11.3% IoU (71.1% → 82.4%)</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-full bg-surface-container-highest rounded-full h-2 flex overflow-hidden">
+<div class="bg-outline h-full" style="width: 71.1%"></div>
+<div class="bg-primary h-full" style="width: 11.3%"></div>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Carbon-black pigment blends into dark belts on RGB; NIR scatter highlights polyurethane jacketing cleanly.</span>
+</div>
+<!-- Metric 3: Silicon IC vs Dark Substrate -->
+<div class="flex flex-col gap-1 bg-surface-container p-space-md rounded">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#8b5cf6]"></span> Silicon IC Microchips vs Dark PCB Substrates
+            </span>
+<span class="text-primary font-mono font-bold">+8.2% IoU (81.0% → 89.2%)</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-full bg-surface-container-highest rounded-full h-2 flex overflow-hidden">
+<div class="bg-outline h-full" style="width: 81.0%"></div>
+<div class="bg-primary h-full" style="width: 8.2%"></div>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sub-surface dielectric properties differentiate epoxy encapsulation molds from FR4 multi-layer green/black resins.</span>
+</div>
+</div>
+<!-- Footnote summary metrics -->
+<div class="flex items-center justify-between pt-space-sm border-t border-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">
+<span>GPU Core Latency Overhead: <strong class="text-on-surface font-mono">+1.8ms</strong></span>
+<span>Model Size: <strong class="text-on-surface font-mono">27.4M Params</strong></span>
+<span>FPS Throughput: <strong class="text-primary font-mono">68.4 FPS</strong></span>
+</div>
+</div>
+<!-- Right: Multispectral Camera Feed Split Preview (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Dual-Sensor Spectral Overlay</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-secondary font-mono">COAXIAL LINE-SCAN</span>
+</div>
+<!-- Visual Placeholder pair -->
+<div class="grid grid-cols-2 gap-space-sm my-space-xs">
+<div class="flex flex-col gap-1">
+<div class="relative w-full h-36 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-resolution industrial line-scan optical image of electronic scrap scrap, electronic PCB green boards, silver heat sinks, and tangled insulated copper wires passing on a dark matte industrial conveyor belt under bright studio 5600K lighting, ultra-sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKO15ri3bECE5KWfwEoRkpkxgDkXTtjdpC0X2hR9lEPhT-zS8q6lNpug5fZxlUhQpXjvHNLuRzxYzHoY-8wR6-0ECXxhHOn107jGwD5Gp34Vak_s5gQKRgQUxOkL60kZEXItm9vxDyGaE2s0WiHL0wNA7N7wCTjHTanEQg6bUHtWEVJ-aFLGgRy6_rA6tNGFDQEt1crR8PzI0lfaJ27zHUv894FZ1_skyHF8kXG88"/>
+<div class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 font-label-sm text-label-sm text-on-surface">RGB 400-700nm</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Visible Spectrum RGB Head</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="relative w-full h-36 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Monochromatic infrared line-scan sensor view showing the exact same electronic PCB waste where brominated plastics glow bright white, metallic copper shows dark absorption, and silicon IC packaging stands out in extreme contrast under 950nm narrowband illuminators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDqiiYRE3p2KzYk40WnxyyptJRctDSn5fg_46s4Lvk0KM4ogQ4qmxnbOUg8a-QSxDzxkgo_ywLy4-nIXdpNP1VLi-rlgCmbMXhT-q1BphjUOPq8k93_62avFuiTOEJNpvLaa7HrwfBE7TjuliiDc0C1D9kCXewsKkHKKEGv530GgLzhsqJ-vV6P_7MlUv8oGVpzTZ3cvXAQUWxkoSGimfJJD9rVqSsxFsKiVrRKoA"/>
+<div class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 font-label-sm text-label-sm text-secondary font-mono">NIR 950nm SWIR</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active 950nm Narrowband Feed</span>
+</div>
+</div>
+<!-- Real-time Tensor Channel Stats -->
+<div class="bg-surface-container p-space-md rounded mt-space-sm font-label-sm text-label-sm flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Fused Input Tensor</span>
+<span class="font-mono text-on-surface">[Batch, 4, 1024, 1024] FP16</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Alignment Warp Error</span>
+<span class="font-mono text-primary">&lt; 0.042 px RMS (Calibrated)</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Backbone Feature Pyramid</span>
+<span class="font-mono text-on-surface">MiT-B2 [C1, C2, C3, C4]</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= ROW: 7x7 CONFUSION MATRIX HEATMAP & CONVERGENCE ================= -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- 7x7 Confusion Matrix (7 cols) -->
+<div class="xl:col-span-7 bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Normalized 7×7 Confusion Matrix</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-primary font-mono">Purity: 94.9%</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Predictions (cols) vs Ground Truth annotations (rows). Note zero false-negative leakage on Annex VII Batteries.</p>
+</div>
+<div class="flex items-center gap-space-xs self-start sm:self-auto font-label-sm text-label-sm text-on-surface-variant">
+<span>0%</span>
+<div class="w-16 h-2 rounded-full bg-gradient-to-r from-surface-container via-secondary/40 to-primary"></div>
+<span>100%</span>
+</div>
+</div>
+<!-- Matrix Table Scroll Wrapper -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-center border-collapse font-label-sm text-label-sm">
+<thead>
+<tr class="text-on-surface-variant text-[9px] uppercase tracking-wider">
+<th class="text-left p-1.5 font-medium text-outline">True \ Pred</th>
+<th class="p-1.5 text-on-surface-variant">BG</th>
+<th class="p-1.5 text-[#10b981]">PCB</th>
+<th class="p-1.5 text-[#8b5cf6]">IC</th>
+<th class="p-1.5 text-[#ef4444]">Batt</th>
+<th class="p-1.5 text-[#f59e0b]">BFR</th>
+<th class="p-1.5 text-[#06b6d4]">Sink</th>
+<th class="p-1.5 text-[#f97316]">Wire</th>
+</tr>
+</thead>
+<tbody class="font-mono text-[10px]">
+<!-- Row 1: Background -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-on-surface text-[10px] whitespace-nowrap">Background</td>
+<td class="p-1.5 bg-primary/80 text-on-primary font-bold rounded-sm">97.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.6%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.2%</td>
+</tr>
+<!-- Row 2: High-Grade PCB -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#10b981] text-[10px] whitespace-nowrap">High-Grade PCB</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.6%</td>
+<td class="p-1.5 bg-primary/75 text-on-primary font-bold rounded-sm">94.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">2.1%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.5%</td>
+</tr>
+<!-- Row 3: Silicon IC -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#8b5cf6] text-[10px] whitespace-nowrap">Silicon IC</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">4.8%</td>
+<td class="p-1.5 bg-primary/70 text-on-primary font-bold rounded-sm">91.6%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.9%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.5%</td>
+</tr>
+<!-- Row 4: Battery Unit (Annex VII) -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#ef4444] text-[10px] whitespace-nowrap">Battery Unit (Annex VII)</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.1%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-primary/95 text-on-primary font-extrabold rounded-sm ring-1 ring-[#ef4444]">98.9%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+</tr>
+<!-- Row 5: BFR Polymer -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#f59e0b] text-[10px] whitespace-nowrap">BFR Polymer</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">2.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.1%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-primary/65 text-on-primary font-bold rounded-sm">88.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">4.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">2.3%</td>
+</tr>
+<!-- Row 6: Al/Fe Heat Sink -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#06b6d4] text-[10px] whitespace-nowrap">Al/Fe Heat Sink</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.5%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.1%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">2.9%</td>
+<td class="p-1.5 bg-primary/75 text-on-primary font-bold rounded-sm">93.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.9%</td>
+</tr>
+<!-- Row 7: Copper Wire -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="text-left p-1.5 font-sans font-medium text-[#f97316] text-[10px] whitespace-nowrap">Copper Wire</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.8%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.2%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.6%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">0.0%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">2.4%</td>
+<td class="p-1.5 bg-surface-container text-on-surface-variant">1.4%</td>
+<td class="p-1.5 bg-primary/70 text-on-primary font-bold rounded-sm">92.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container rounded flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+          Zero critical Annex VII Battery false-positives into standard PCB streams.
+        </span>
+<span class="font-mono text-primary font-label-sm text-label-sm">Rec: 98.9%</span>
+</div>
+</div>
+<!-- Training & Validation Convergence Curves (5 cols) -->
+<div class="xl:col-span-5 bg-surface-container-low p-space-lg rounded-xl flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Convergence History (120 Epochs)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pretraining (0-40) + Multispectral Finetuning (41-120)</p>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm font-mono">
+<span class="flex items-center gap-1 text-primary"><span class="w-2 h-0.5 bg-primary"></span> Val mIoU</span>
+<span class="flex items-center gap-1 text-secondary"><span class="w-2 h-0.5 bg-secondary"></span> Loss</span>
+</div>
+</div>
+<!-- Inline SVG Convergence Graph -->
+<div class="w-full bg-surface-container rounded p-space-md my-space-xs relative">
+<svg class="w-full h-44 overflow-visible" fill="none" viewbox="0 0 450 180" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid Lines -->
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="40" x2="430" y1="20" y2="20"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="40" x2="430" y1="65" y2="65"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="40" x2="430" y1="110" y2="110"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="40" x2="430" y1="155" y2="155"></line>
+<!-- Phase Divider (Epoch 40) -->
+<line class="text-tertiary-container" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.5" x1="170" x2="170" y1="10" y2="160"></line>
+<text class="text-tertiary font-mono text-[9px]" fill="currentColor" x="175" y="24">Stage 2 (4-Ch Active)</text>
+<!-- Y-Axis Labels -->
+<text class="text-on-surface-variant font-mono text-[9px]" fill="currentColor" text-anchor="end" x="32" y="24">85%</text>
+<text class="text-on-surface-variant font-mono text-[9px]" fill="currentColor" text-anchor="end" x="32" y="69">70%</text>
+<text class="text-on-surface-variant font-mono text-[9px]" fill="currentColor" text-anchor="end" x="32" y="114">50%</text>
+<text class="text-on-surface-variant font-mono text-[9px]" fill="currentColor" text-anchor="end" x="32" y="158">0%</text>
+<!-- Loss Curve (Secondary cyan) - Drops from top left to bottom right -->
+<path class="text-secondary" d="M 40 40 Q 90 75 140 105 T 170 118 T 240 135 T 320 144 T 425 148" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<!-- Val mIoU Curve (Primary emerald) - Climbs from bottom left to 80.28% -->
+<path class="text-primary" d="M 40 145 Q 90 120 140 98 T 170 88 T 240 55 T 320 42 T 425 32" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Best Checkpoint Star Marker at epoch 120 -->
+<circle class="text-primary animate-ping" cx="425" cy="32" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="425" cy="32" fill="currentColor" r="3.5"></circle>
+<text class="text-primary font-mono text-[10px] font-bold" fill="currentColor" text-anchor="end" x="420" y="20">80.28% mIoU</text>
+<!-- X-Axis Labels -->
+<text class="text-outline font-mono text-[9px]" fill="currentColor" x="40" y="172">Ep 0</text>
+<text class="text-outline font-mono text-[9px]" fill="currentColor" text-anchor="middle" x="170" y="172">Ep 40</text>
+<text class="text-outline font-mono text-[9px]" fill="currentColor" text-anchor="middle" x="300" y="172">Ep 80</text>
+<text class="text-outline font-mono text-[9px]" fill="currentColor" text-anchor="end" x="425" y="172">Ep 120</text>
+</svg>
+</div>
+<!-- Training Loss Diagnostics -->
+<div class="grid grid-cols-3 gap-space-sm font-label-sm text-label-sm pt-space-xs">
+<div class="bg-surface-container p-space-sm rounded">
+<span class="text-on-surface-variant block">Train Loss</span>
+<span class="text-on-surface font-mono font-bold">0.0824</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<span class="text-on-surface-variant block">Val Loss</span>
+<span class="text-secondary font-mono font-bold">0.1106</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<span class="text-on-surface-variant block">Peak LR</span>
+<span class="text-on-surface font-mono font-bold">6.0e-4</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= PER-CLASS SEGMENTATION PERFORMANCE TABLE ================= -->
+<section class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Per-Class Segmentation &amp; Optical Precision</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Validated against 842 pixel-labeled multispectral captures according to EU WEEE Annex VII recovery specs.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="h-7 bg-surface-container-high border-0 rounded text-on-surface font-label-sm text-label-sm px-2 focus:ring-1 focus:ring-primary">
+<option>IoU (Descending)</option>
+<option>F1-Score</option>
+<option>Samples Tested</option>
+</select>
+<button class="h-7 px-3 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Tabular Grid -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-2.5 px-3">Material Class</th>
+<th class="py-2.5 px-3">WEEE Annex</th>
+<th class="py-2.5 px-3 text-right">Precision</th>
+<th class="py-2.5 px-3 text-right">Recall</th>
+<th class="py-2.5 px-3 text-right">IoU (%)</th>
+<th class="py-2.5 px-3 text-right">F1-Score</th>
+<th class="py-2.5 px-3 text-right">Test Samples</th>
+<th class="py-2.5 px-3 text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/20 font-mono text-[12px]">
+<!-- Row 1: High-Grade PCB -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#10b981] shrink-0"></span>
+<span>High-Grade PCB Substrate</span>
+</td>
+<td class="py-2.5 px-3 text-on-surface-variant font-sans text-xs">Fraction A-1</td>
+<td class="py-2.5 px-3 text-right text-on-surface">95.4%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">94.2%</td>
+<td class="py-2.5 px-3 text-right text-[#10b981] font-bold">85.4%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">94.8%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">3,412</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-primary-container/20 text-primary">PASSED</span>
+</td>
+</tr>
+<!-- Row 2: Silicon IC -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6] shrink-0"></span>
+<span>Silicon Integrated Circuits (IC)</span>
+</td>
+<td class="py-2.5 px-3 text-on-surface-variant font-sans text-xs">Precious REE</td>
+<td class="py-2.5 px-3 text-right text-on-surface">93.8%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">91.6%</td>
+<td class="py-2.5 px-3 text-right text-[#8b5cf6] font-bold">84.2%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">92.7%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">8,190</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-primary-container/20 text-primary">PASSED</span>
+</td>
+</tr>
+<!-- Row 3: Battery Unit (Annex VII) -->
+<tr class="hover:bg-surface-container/60 transition-colors bg-[#ef4444]/5">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#ef4444] shrink-0 animate-pulse"></span>
+<span class="text-[#ffb4ab] font-semibold">Battery Unit (Annex VII Mandatory)</span>
+</td>
+<td class="py-2.5 px-3 text-[#ffb4ab] font-sans text-xs font-semibold">Annex VII Art. 15</td>
+<td class="py-2.5 px-3 text-right text-on-surface">99.1%</td>
+<td class="py-2.5 px-3 text-right text-[#ffb4ab] font-bold">98.9%</td>
+<td class="py-2.5 px-3 text-right text-[#ef4444] font-bold">97.8%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">99.0%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">645</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-[#ef4444]/20 text-[#ffb4ab] ring-1 ring-[#ef4444]">CRITICAL PASS</span>
+</td>
+</tr>
+<!-- Row 4: BFR Polymer -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] shrink-0"></span>
+<span>BFR Flame Retardant Polymer</span>
+</td>
+<td class="py-2.5 px-3 text-on-surface-variant font-sans text-xs">Annex VII Haz</td>
+<td class="py-2.5 px-3 text-right text-on-surface">89.6%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">88.4%</td>
+<td class="py-2.5 px-3 text-right text-[#f59e0b] font-bold">78.8%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">89.0%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">2,118</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-primary-container/20 text-primary">PASSED</span>
+</td>
+</tr>
+<!-- Row 5: Al/Fe Heat Sink -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4] shrink-0"></span>
+<span>Al/Fe Metallic Heat Sink</span>
+</td>
+<td class="py-2.5 px-3 text-on-surface-variant font-sans text-xs">Fraction M-3</td>
+<td class="py-2.5 px-3 text-right text-on-surface">94.7%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">93.8%</td>
+<td class="py-2.5 px-3 text-right text-[#06b6d4] font-bold">87.5%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">94.2%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">1,822</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-primary-container/20 text-primary">PASSED</span>
+</td>
+</tr>
+<!-- Row 6: Copper Wire -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-3 font-sans font-medium text-on-surface flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#f97316] shrink-0"></span>
+<span>Copper Wire Harness</span>
+</td>
+<td class="py-2.5 px-3 text-on-surface-variant font-sans text-xs">Fraction Cu-2</td>
+<td class="py-2.5 px-3 text-right text-on-surface">93.1%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">92.6%</td>
+<td class="py-2.5 px-3 text-right text-[#f97316] font-bold">82.4%</td>
+<td class="py-2.5 px-3 text-right text-on-surface">92.8%</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">4,910</td>
+<td class="py-2.5 px-3 text-center">
+<span class="px-2 py-0.5 rounded text-[10px] font-sans font-semibold bg-primary-container/20 text-primary">PASSED</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Summary Indicator -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs font-label-sm text-label-sm text-on-surface-variant border-t border-surface-container-highest">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>All 6 operational fractions meet or exceed minimum operational thresholds (Target mIoU &gt; 75.0%)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span>Total Annotated Pixels: <strong class="text-on-surface font-mono">882,912,400</strong></span>
+<span>Validation Split: <strong class="text-on-surface font-mono">20.0%</strong></span>
+</div>
+</div>
+</section>
+</div>
+<!-- Vanilla Micro-interactions -->
+<script>
+  // Benchmark execution simulation button
+  const runBtn = document.getElementById('runBenchmarkBtn');
+  if (runBtn) {
+    runBtn.addEventListener('click', function() {
+      const origText = runBtn.innerHTML;
+      runBtn.disabled = true;
+      runBtn.innerHTML = `
+        <span class="material-symbols-outlined text-sm animate-spin">refresh</span>
+        <span>Running Inference Suite...</span>
+      `;
+      setTimeout(() => {
+        runBtn.innerHTML = `
+          <span class="material-symbols-outlined text-sm text-on-primary">check_circle</span>
+          <span>Benchmark Complete</span>
+        `;
+        setTimeout(() => {
+          runBtn.innerHTML = origText;
+          runBtn.disabled = false;
+        }, 2200);
+      }, 1500);
+    });
+  }
+</script></main>
+<!-- ================= COMPACT CALM INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface-container-low px-gutter-desktop py-space-md">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>SPECTRA-SORT INDUSTRIAL OS • KERNEL 4.19-RT</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-outline-variant hidden md:inline">|</span>
+<span class="text-primary">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-space-md text-outline">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>•</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+<script src="/static/js/spectra_app.js"></script>
+</body></html>

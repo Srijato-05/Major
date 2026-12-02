@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>SPECTRA // SORT V4 - High-Speed Optical Sorter</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#090B0E",
+            surface: "#0E131A",
+            "surface-subtle": "#141A23",
+            "surface-card": "#18202C",
+            "surface-border": "rgba(255, 255, 255, 0.08)",
+            "surface-border-active": "rgba(255, 255, 255, 0.16)",
+            // 6-Class WEEE Material Colors
+            weee: {
+              pcb: "#10B981",       // High-Grade PCB
+              ic: "#8B5CF6",        // IC Molds & Silicon
+              hazard: "#EF4444",    // Battery Pack / Annex VII
+              poly: "#F59E0B",      // BFR Polymers
+              sink: "#06B6D4",      // Heat Sinks Al/Fe
+              copper: "#F97316"     // Copper Wire
+            }
+          },
+          fontFamily: {
+            sans: ["Geist", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #090B0E;
+        color: #E2E8F0;
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #090B0E;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #242E3D;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #38465B;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-200 antialiased flex flex-col justify-between selection:bg-emerald-500/20 selection:text-emerald-400" data-page="live">
+<!-- ================= TOP APP HEADER & HARDWARE STATUS ================= -->
+{% include "_navbar.html" %}
+<!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+<main class="w-full flex-1 max-w-[1720px] mx-auto p-3 lg:p-4 flex flex-col gap-3">
+<!-- 4-CARD TOP KPI ROW -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+<!-- KPI 1: Instant Throughput -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-400 text-xs font-mono">
+<span class="tracking-wide">INSTANT THROUGHPUT</span>
+<span class="material-symbols-outlined text-slate-500 text-sm">conveyor_belt</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span id="kpi-throughput" class="font-mono text-2xl font-bold tracking-tight text-white tabular-nums">0</span>
+<span class="text-xs font-mono text-slate-400">kg/h</span>
+<span id="kpi-throughput-tons" class="ml-auto text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">0.00 t/h</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+<span>Encoder Sync: 2.4 m/s</span>
+<span class="text-emerald-400">+1.8% vs nom.</span>
+</div>
+</div>
+<!-- KPI 2: Total Units Sorted -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-400 text-xs font-mono">
+<span class="tracking-wide">SORTED UNITS</span>
+<span class="material-symbols-outlined text-cyan-400 text-sm">token</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span id="kpi-sorted" class="font-mono text-2xl font-bold tracking-tight text-white tabular-nums">0</span>
+<span class="text-xs font-mono text-slate-400">pcs</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-[11px] font-mono">
+<span class="text-rose-400 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span id="kpi-annex-vii">0 Annex VII Isolated</span>
+          </span>
+<span class="text-slate-500">Shift 02</span>
+</div>
+</div>
+<!-- KPI 3: Aggregate Purity -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-400 text-xs font-mono">
+<span class="tracking-wide">AGGREGATE PURITY</span>
+<span class="material-symbols-outlined text-emerald-400 text-sm">verified</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span id="kpi-purity" class="font-mono text-2xl font-bold tracking-tight text-emerald-400 tabular-nums">100.00%</span>
+<span class="text-xs font-mono text-slate-400">composite</span>
+<span class="ml-auto text-[11px] font-mono text-slate-400">Target &gt;98.0%</span>
+</div>
+<div class="mt-2 w-full bg-surface-subtle h-1 rounded-full overflow-hidden">
+<div id="kpi-purity-bar" class="bg-emerald-500 h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- KPI 4: Strike Latency & Manifold -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-slate-400 text-xs font-mono">
+<span class="tracking-wide">STRIKE LATENCY</span>
+<span class="material-symbols-outlined text-cyan-400 text-sm">compress</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span id="kpi-latency" class="font-mono text-2xl font-bold tracking-tight text-white tabular-nums">--</span>
+<span class="text-xs font-mono text-slate-400">ms</span>
+<span class="ml-auto text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">8.2 BAR</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+<span class="text-emerald-400">Deadline: &lt;20.0 ms</span>
+<span>Drop: &lt;0.04 bar</span>
+</div>
+</div>
+</div>
+<!-- ================= 2-COLUMN COCKPIT (60% / 40%) ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
+<!-- ================= LEFT COLUMN: DIGITAL TWIN & 64-NOZZLE STRIP (60% / col-span-7) ================= -->
+<div class="lg:col-span-7 flex flex-col gap-3">
+<!-- Conveyor Optical Digital Twin Viewport -->
+<div class="bg-surface border border-surface-border rounded-lg overflow-hidden flex flex-col flex-1 shadow-lg">
+<!-- Viewport Header: Channels & Calibration Tag -->
+<div class="px-3 py-2 bg-surface-subtle border-b border-surface-border flex flex-wrap items-center justify-between gap-2 text-xs">
+<div class="flex items-center gap-1 font-mono">
+<button class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>AI Overlay
+              </button>
+<button class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors">
+                Raw RGB (4K)
+              </button>
+<button class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors">
+                NIR/SWIR 950nm
+              </button>
+<button class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors">
+                Mask (7-Cls)
+              </button>
+</div>
+<div class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+<span class="text-slate-500">CAL:</span>
+<span class="text-slate-200">1000×1200mm</span>
+<span class="text-slate-600">·</span>
+<span class="text-cyan-400">1.5625 mm/px</span>
+</div>
+</div>
+<!-- Moving Conveyor Stage -->
+<div class="relative bg-[#07090C] h-[360px] w-full overflow-hidden select-none border-b border-surface-border flex items-center justify-center">
+  <img id="stream-canvas" src="/static/placeholder_conveyor.png" alt="Live Conveyor Optical Feed" class="w-full h-full object-contain relative z-10"/>
+  <div class="absolute top-2 left-3 z-20 font-mono text-[10px] text-slate-300 bg-obsidian/80 px-2 py-0.5 rounded border border-white/10 flex items-center gap-2 pointer-events-none">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+    <span id="stream-encoder-hud">SYNCHRONIZED ENCODER: 2.5 m/s (LIVE DIGITAL TWIN)</span>
+  </div>
+  <div class="absolute bottom-4 left-0 right-0 z-20 border-b border-dashed border-cyan-400/40 pointer-events-none flex justify-center">
+    <span class="bg-obsidian/90 text-cyan-400 px-2 py-0.5 rounded font-mono text-[9px] -mb-2 border border-cyan-500/30">
+      PNEUMATIC STRIKE LINE
+    </span>
+  </div>
+</div>
+<!-- Viewport Interactive Controls Footer -->
+<div class="px-3 py-2 bg-surface-subtle flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+<div class="flex items-center gap-3">
+<button class="px-2.5 py-1 rounded bg-surface-card hover:bg-white/10 border border-surface-border text-white flex items-center gap-1.5 transition-colors" id="btn-stream-toggle">
+<span class="material-symbols-outlined text-xs text-emerald-400" id="icon-stream">pause</span>
+<span id="text-stream">LIVE STREAM</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="text-slate-500">VELOCITY:</span>
+<input class="w-20 accent-emerald-500 h-1 bg-surface-card rounded appearance-none cursor-pointer" id="slider-velocity" max="4.0" min="1.0" step="0.1" type="range" value="2.4"/>
+<span class="text-slate-200 tabular-nums w-12 font-medium" id="val-velocity">2.4 m/s</span>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<span class="text-slate-500">CONF:</span>
+<input class="w-16 accent-emerald-500 h-1 bg-surface-card rounded appearance-none cursor-pointer" id="slider-conf" max="90" min="10" step="1" type="range" value="75"/>
+<span class="text-slate-200 tabular-nums w-8 font-medium" id="val-conf">75%</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-slate-400 text-[11px]">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>HOMOGRAPHY LOCKED</span>
+</div>
+</div>
+</div>
+<!-- Sleek High-Density 64-Nozzle Pneumatic Manifold Strip -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col gap-2 shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">tune</span>
+<span class="font-mono text-xs font-bold text-white uppercase tracking-wider">64-Nozzle Pneumatic Ejection Manifold</span>
+<span class="text-[10px] font-mono text-slate-400 bg-surface-subtle px-1.5 py-0.5 rounded border border-surface-border">1000 mm Physical Array</span>
+</div>
+<!-- Manifold Quick Telemetry Badges -->
+<div id="nozzle-stats-text" class="flex items-center gap-2 font-mono text-[11px]">
+<span class="text-slate-400">Scheduled: <b class="text-white">14</b></span>
+<span class="text-slate-600">·</span>
+<span class="text-slate-400">Active Firing: <b class="text-emerald-400">3</b></span>
+<span class="text-slate-600">·</span>
+<span class="text-slate-400">Duty: <b class="text-cyan-400">34.2%</b></span>
+<span class="text-slate-600">·</span>
+<span class="text-slate-400">Line: <b class="text-emerald-400">8.2 bar</b></span>
+</div>
+</div>
+<!-- 64-Column Horizontal LED Pin-Matrix Strip -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col gap-1.5">
+<div class="flex justify-between font-mono text-[9px] text-slate-500 px-0.5">
+<span>#01 (L-EDGE)</span>
+<span>#16</span>
+<span>#32 (CENTERLINE)</span>
+<span>#48</span>
+<span>#64 (R-EDGE)</span>
+</div>
+<!-- The 64 pins spanning the full width horizontally -->
+<div id="nozzle-bar" class="grid gap-0.5 sm:gap-1 h-7 items-center w-full px-0.5" style="grid-template-columns: repeat(64, minmax(0, 1fr));"></div>
+<!-- Manifold Legend -->
+<div class="flex flex-wrap items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-white/5">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-slate-800"></span>Idle</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-emerald-400"></span>PCB</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-purple-400"></span>Silicon IC</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-rose-500"></span>Annex VII Lock</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-amber-400"></span>BFR Poly</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-cyan-400"></span>Al/Fe Sink</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-orange-400"></span>Copper</span>
+</div>
+<span class="text-slate-500">PULSE: 12ms · VALVE RESP: 1.8ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= RIGHT COLUMN: BINS, SENSORS & TELEMETRY STREAM (40% / col-span-5) ================= -->
+<div class="lg:col-span-5 flex flex-col gap-3">
+<!-- 6-Class Material Bin Status & Purity Matrix -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col gap-2.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">inventory_2</span>
+<span class="font-mono text-xs font-bold text-white uppercase tracking-wider">6-Class Material Bin Status</span>
+</div>
+<span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">AUTO-ROUTING</span>
+</div>
+<!-- Bins Compact Grid -->
+<div class="grid grid-cols-2 gap-2 text-xs font-mono">
+<!-- Bin 1: High-Grade PCB -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-emerald-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>BIN 1: CRM GOLD
+                </span>
+<span class="text-slate-400 text-[10px]">1,240 kg</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">High-Grade PCBs</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Purity:</span>
+<span class="text-emerald-400 font-bold">99.1%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-emerald-400 h-full rounded-full" style="width: 99.1%"></div>
+</div>
+</div>
+<!-- Bin 2: Silicon IC -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-purple-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>BIN 2: SILICON IC
+                </span>
+<span class="text-slate-400 text-[10px]">312 kg</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">ICs, BGAs &amp; Dies</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Purity:</span>
+<span class="text-purple-400 font-bold">97.4%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-purple-400 h-full rounded-full" style="width: 97.4%"></div>
+</div>
+</div>
+<!-- Bin 3: Annex VII Hazard -->
+<div class="bg-surface-subtle border border-rose-500/30 rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-rose-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>BIN 3: ANNEX VII
+                </span>
+<span class="text-rose-300 text-[10px] font-bold">2,418 pcs</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">Battery Packs / Hazard</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Containment:</span>
+<span class="text-rose-400 font-bold">100.0%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-rose-500 h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Bin 4: BFR Poly -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-amber-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>BIN 4: BFR POLY
+                </span>
+<span class="text-slate-400 text-[10px]">890 kg</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">Halogenated Plastics</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Purity:</span>
+<span class="text-amber-400 font-bold">96.8%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-amber-400 h-full rounded-full" style="width: 96.8%"></div>
+</div>
+</div>
+<!-- Bin 5: Al/Fe Heat Sinks -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-cyan-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>BIN 5: AL/FE SINK
+                </span>
+<span class="text-slate-400 text-[10px]">1,620 kg</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">Heat Sinks &amp; Chassis</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Purity:</span>
+<span class="text-cyan-400 font-bold">98.6%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-cyan-400 h-full rounded-full" style="width: 98.6%"></div>
+</div>
+</div>
+<!-- Bin 6: Copper Wire -->
+<div class="bg-surface-subtle border border-surface-border rounded p-2 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-orange-400 font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>BIN 6: COPPER
+                </span>
+<span class="text-slate-400 text-[10px]">348 kg</span>
+</div>
+<div class="text-[11px] text-slate-300 mt-1 font-sans">Harnesses &amp; Windings</div>
+<div class="mt-2 flex items-center justify-between text-[10px]">
+<span class="text-slate-500">Purity:</span>
+<span class="text-orange-400 font-bold">95.2%</span>
+</div>
+<div class="w-full bg-obsidian h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-orange-400 h-full rounded-full" style="width: 95.2%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Optical Sensor Diagnostics & Homography -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">settings_suggest</span>
+<span class="font-mono text-xs font-bold text-white uppercase tracking-wider">Optical Sensor &amp; Air Curtain</span>
+</div>
+<span class="text-[10px] font-mono text-slate-400">68.4 kHz SCAN</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs font-mono">
+<div class="bg-surface-subtle border border-surface-border rounded p-2">
+<div class="text-slate-500 text-[10px]">LINE SCAN FREQ</div>
+<div class="text-white font-bold mt-0.5">68.4 kHz</div>
+<div class="text-[10px] text-slate-400 mt-1">Exposure: 240 µs</div>
+</div>
+<div class="bg-surface-subtle border border-surface-border rounded p-2">
+<div class="text-slate-500 text-[10px]">HOMOGRAPHY RMS</div>
+<div class="text-emerald-400 font-bold mt-0.5">0.042 px err</div>
+<div class="text-[10px] text-slate-400 mt-1">Lens: Clean (99.8%)</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+<button class="px-2.5 py-1.5 rounded bg-surface-card hover:bg-white/10 border border-surface-border text-slate-200 flex items-center justify-center gap-1.5 transition-colors" id="btn-calibrate">
+<span class="material-symbols-outlined text-xs text-slate-400">restart_alt</span>
+<span>Zero Calibrate</span>
+</button>
+<button class="px-2.5 py-1.5 rounded bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 flex items-center justify-center gap-1.5 transition-colors" id="btn-purge">
+<span class="material-symbols-outlined text-xs text-rose-400">air</span>
+<span>Purge Manifold</span>
+</button>
+</div>
+</div>
+<!-- Live Sorted Item Telemetry Stream (Latest 5 Items) -->
+<div class="bg-surface border border-surface-border rounded-lg p-3 flex flex-col gap-2 flex-1 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">stream</span>
+<span class="font-mono text-xs font-bold text-white uppercase tracking-wider">Live Discharge Telemetry</span>
+</div>
+<span class="text-[10px] font-mono text-slate-500">60 Hz Synchronous</span>
+</div>
+<!-- Table with latest 5 items -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-mono text-xs border-collapse">
+<thead>
+<tr class="text-[10px] text-slate-500 border-b border-surface-border uppercase">
+<th class="pb-1.5 font-medium">Track ID</th>
+<th class="pb-1.5 font-medium">Material Class</th>
+<th class="pb-1.5 font-medium text-right">Conf</th>
+<th class="pb-1.5 font-medium text-right">Mass</th>
+<th class="pb-1.5 font-medium text-right">Destination</th>
+<th class="pb-1.5 font-medium text-right">Air Jets</th>
+</tr>
+</thead>
+<tbody id="inspection-tbody" class="divide-y divide-white/5 text-[11px]"></tbody>
+</table>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between text-[10px] font-mono text-slate-500 border-t border-white/5">
+<span>BUFFER: 10,000 EVENTS</span>
+<span class="text-emerald-400 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              FIFO ACTIVE
+            </span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ================= COMPACT INDUSTRIAL FOOTER ================= -->
+<footer class="w-full bg-surface border-t border-surface-border px-4 lg:px-6 py-2">
+<div class="max-w-[1720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+<div class="flex items-center gap-3">
+<span>SPECTRA-SORT INDUSTRIAL OS · KERNEL 4.19-RT</span>
+<span class="text-slate-600 hidden md:inline">|</span>
+<span class="text-slate-500 hidden md:inline">LATENCY SLI: SUB-20MS ENFORCED</span>
+<span class="text-slate-600 hidden md:inline">|</span>
+<span class="text-emerald-400">EU WEEE ANNEX VII STRICT MODE</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500">
+<span>MANIFOLD ACCUMULATOR: 8.24 BAR</span>
+<span>·</span>
+<span>OPTICAL MATRIX CALIBRATED</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Controls Logic -->
+<script>
+    (function() {
+      // Velocity slider binding
+      const velSlider = document.getElementById('slider-velocity');
+      const velVal = document.getElementById('val-velocity');
+      if (velSlider && velVal) {
+        velSlider.addEventListener('input', (e) => {
+          velVal.textContent = parseFloat(e.target.value).toFixed(1) + ' m/s';
+        });
+      }
+
+      // Confidence slider binding
+      const confSlider = document.getElementById('slider-conf');
+      const confVal = document.getElementById('val-conf');
+      if (confSlider && confVal) {
+        confSlider.addEventListener('input', (e) => {
+          confVal.textContent = e.target.value + '%';
+        });
+      }
+
+      // Live Stream Play/Pause
+      const streamBtn = document.getElementById('btn-stream-toggle');
+      const streamIcon = document.getElementById('icon-stream');
+      const streamText = document.getElementById('text-stream');
+      let live = true;
+      if (streamBtn && streamIcon && streamText) {
+        streamBtn.addEventListener('click', () => {
+          live = !live;
+          if (live) {
+            streamIcon.textContent = 'pause';
+            streamIcon.className = 'material-symbols-outlined text-xs text-emerald-400';
+            streamText.textContent = 'LIVE STREAM';
+          } else {
+            streamIcon.textContent = 'play_arrow';
+            streamIcon.className = 'material-symbols-outlined text-xs text-amber-400';
+            streamText.textContent = 'PAUSED';
+          }
+        });
+      }
+
+      // Quick Calibrate button simulation
+      const calibBtn = document.getElementById('btn-calibrate');
+      if (calibBtn) {
+        calibBtn.addEventListener('click', () => {
+          const original = calibBtn.innerHTML;
+          calibBtn.innerHTML = '<span class="material-symbols-outlined text-xs animate-spin text-emerald-400">refresh</span><span>Zeroing...</span>';
+          setTimeout(() => {
+            calibBtn.innerHTML = '<span class="material-symbols-outlined text-xs text-emerald-400">check</span><span>0.00 mm Offset</span>';
+            setTimeout(() => {
+              calibBtn.innerHTML = original;
+            }, 1500);
+          }, 800);
+        });
+      }
+
+      // Quick Purge Manifold button simulation
+      const purgeBtn = document.getElementById('btn-purge');
+      if (purgeBtn) {
+        purgeBtn.addEventListener('click', () => {
+          const original = purgeBtn.innerHTML;
+          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-xs animate-ping text-rose-400">air</span><span>PURGING 8.2 BAR</span>';
+          setTimeout(() => {
+            purgeBtn.innerHTML = original;
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+<script src="/static/js/spectra_app.js"></script>
+</body></html>
